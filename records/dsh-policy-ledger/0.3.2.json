@@ -1,0 +1,48 @@
+{
+  "schema_version": "0.1",
+  "kind": "plugin_evidence",
+  "id": "pex:dsh-policy-ledger@0.3.2",
+  "subject": {
+    "name": "dsh-policy-ledger",
+    "version": "0.3.2"
+  },
+  "source": {
+    "registry": "npm",
+    "tarball_url": "https://registry.npmjs.org/dsh-policy-ledger/-/dsh-policy-ledger-0.3.2.tgz",
+    "integrity": "sha512-aCqKLbeD05Pd41j1Z4a7qco7P40J7NGEFqFO6z6Rp441Z+WmvRlZngUpP70SoatzqweBbclvGqAFZTROq+QtWA==",
+    "published_at": "2026-11-22T16:28:22.433Z",
+    "repo_url": "https://github.com/PerryLink/dsh-policy-ledger",
+    "commit": "155d5ccf13ab20675af19249e00326f1259225ef",
+    "commit_source": "npm_gitHead"
+  },
+  "license": {
+    "spdx": "Apache-2.0",
+    "source": "registry"
+  },
+  "maintainers": [
+    {
+      "name": "perrylink",
+      "url": "https://www.npmjs.com/~perrylink"
+    }
+  ],
+  "engines": {
+    "node": ">=24.9.0 <25",
+    "dsh": ">=0.2.1-rc.3 <0.4.0 || >=0.2.3-0 <0.3.0-0"
+  },
+  "links": [
+    {
+      "type": "registry",
+      "url": "https://www.npmjs.com/package/dsh-policy-ledger",
+      "retrieved_at": "2026-12-14T00:00:00Z"
+    }
+  ],
+  "yank": {
+    "status": "active",
+    "source": "npm"
+  },
+  "review": {
+    "status": "unreviewed"
+  },
+  "collected_at": "2026-12-14T00:00:00Z",
+  "record_hash": "sha256:2e1e35c1b15527582b94a1f1eb6590aaa008100f69d352ac22221534f1e90c36"
+}

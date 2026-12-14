@@ -1,0 +1,46 @@
+{
+  "schema_version": "0.1",
+  "kind": "plugin_evidence",
+  "id": "pex:dsh-clinic@0.8.2",
+  "subject": {
+    "name": "dsh-clinic",
+    "version": "0.8.2"
+  },
+  "source": {
+    "registry": "npm",
+    "tarball_url": "https://registry.npmjs.org/dsh-clinic/-/dsh-clinic-0.8.2.tgz",
+    "integrity": "sha512-F9UaXl9+sdmSDRDuCh6yiSTZQo5M4lMx1753s7TrjkwGos2Em3UzWpKq5asWt/yrdQa6Ru4QynTO2It/BrG04g==",
+    "published_at": "2026-11-08T11:20:53.579Z",
+    "repo_url": "https://github.com/PerryLink/dsh-clinic"
+  },
+  "license": {
+    "spdx": "Apache-2.0",
+    "source": "registry"
+  },
+  "maintainers": [
+    {
+      "name": "perrylink",
+      "url": "https://www.npmjs.com/~perrylink"
+    }
+  ],
+  "engines": {
+    "node": ">=24.9.0",
+    "dsh": ">=0.2.1-0 <0.3.0"
+  },
+  "links": [
+    {
+      "type": "registry",
+      "url": "https://www.npmjs.com/package/dsh-clinic",
+      "retrieved_at": "2026-12-14T00:00:00Z"
+    }
+  ],
+  "yank": {
+    "status": "active",
+    "source": "npm"
+  },
+  "review": {
+    "status": "unreviewed"
+  },
+  "collected_at": "2026-12-14T00:00:00Z",
+  "record_hash": "sha256:805f5434f524603d822d2f5eabe2795a7734dcf480d43e6d1b570a817b490011"
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": "0.1",
+  "kind": "plugin_evidence",
+  "id": "pex:dsh-session-sync@0.3.9",
+  "subject": {
+    "name": "dsh-session-sync",
+    "version": "0.3.9"
+  },
+  "source": {
+    "registry": "npm",
+    "tarball_url": "https://registry.npmjs.org/dsh-session-sync/-/dsh-session-sync-0.3.9.tgz",
+    "integrity": "sha512-6uVaq/3DIHrJGZ/c1IW7+7T8OmYxW6nitCuY9hHOzozIaiDEJarSMRJqjyZ62aoAk8nOjYvmVG3iPKfg/NcNJw==",
+    "published_at": "2026-12-09T13:27:48.278Z",
+    "repo_url": "https://github.com/PerryLink/dsh-session-sync",
+    "commit": "50ed03c281c391c4fbf05b723576ac0905460885",
+    "commit_source": "npm_gitHead"
+  },
+  "license": {
+    "spdx": "Apache-2.0",
+    "source": "registry"
+  },
+  "maintainers": [
+    {
+      "name": "perrylink",
+      "url": "https://www.npmjs.com/~perrylink"
+    }
+  ],
+  "engines": {
+    "node": "^22.19.0 || >=24.9.0",
+    "dsh": ">=0.2.0-0 <0.4.0-0 || >=0.2.3-0 <0.3.0-0"
+  },
+  "links": [
+    {
+      "type": "registry",
+      "url": "https://www.npmjs.com/package/dsh-session-sync",
+      "retrieved_at": "2026-12-14T00:00:00Z"
+    }
+  ],
+  "yank": {
+    "status": "active",
+    "source": "npm"
+  },
+  "review": {
+    "status": "unreviewed"
+  },
+  "collected_at": "2026-12-14T00:00:00Z",
+  "record_hash": "sha256:053bb453554e79108334a7dbed094548d295c39cd7b0baad5aa673e40d5a8327"
+}

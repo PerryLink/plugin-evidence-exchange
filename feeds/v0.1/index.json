@@ -1,0 +1,11 @@
+{
+  "schema_version": "0.1",
+  "feed_version": "0.1",
+  "generated_at": "2026-12-14T00:00:00Z",
+  "count": 20,
+  "records_sha256": "sha256:189d0735674a80e46578c64bd7bab51266c85ea4c54f7d18d9dd2c3cb0422721",
+  "coverage_version": 1,
+  "sort_keys": [
+    "id"
+  ]
+}

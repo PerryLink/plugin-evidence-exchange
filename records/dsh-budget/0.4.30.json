@@ -1,0 +1,48 @@
+{
+  "schema_version": "0.1",
+  "kind": "plugin_evidence",
+  "id": "pex:dsh-budget@0.4.30",
+  "subject": {
+    "name": "dsh-budget",
+    "version": "0.4.30"
+  },
+  "source": {
+    "registry": "npm",
+    "tarball_url": "https://registry.npmjs.org/dsh-budget/-/dsh-budget-0.4.30.tgz",
+    "integrity": "sha512-nCfl+JdRxou0myAWi+y4VL4ddv1m1v6uPqbQiE1nVifMwedebr1opPZIUUnlQ1GcW+Hw1DCNjdo2OGFlWUAXMg==",
+    "published_at": "2026-12-11T13:45:29.641Z",
+    "repo_url": "https://github.com/PerryLink/dsh-budget",
+    "commit": "45478fe794cd3a9d68bf75289d7fff92b3e1b0e7",
+    "commit_source": "npm_gitHead"
+  },
+  "license": {
+    "spdx": "Apache-2.0",
+    "source": "registry"
+  },
+  "maintainers": [
+    {
+      "name": "perrylink",
+      "url": "https://www.npmjs.com/~perrylink"
+    }
+  ],
+  "engines": {
+    "node": "^22.19.0 || >=24.9.0",
+    "dsh": ">=0.1.2-rc.1 <0.2.0 || >=0.1.5-alpha.1 <0.2.0 || >=0.1.6-0 <0.2.0 || >=0.1.7-0 <0.2.0 || >=0.2.0-0 <0.3.0 || >=0.2.1-0 <0.3.0 || >=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0"
+  },
+  "links": [
+    {
+      "type": "registry",
+      "url": "https://www.npmjs.com/package/dsh-budget",
+      "retrieved_at": "2026-12-14T00:00:00Z"
+    }
+  ],
+  "yank": {
+    "status": "active",
+    "source": "npm"
+  },
+  "review": {
+    "status": "unreviewed"
+  },
+  "collected_at": "2026-12-14T00:00:00Z",
+  "record_hash": "sha256:e9b244c2942c83792eada6d1c0d5ebddee0bc3fbeacdca662bbf67c51e5d4ce7"
+}

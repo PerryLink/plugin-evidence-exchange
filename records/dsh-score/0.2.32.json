@@ -1,0 +1,48 @@
+{
+  "schema_version": "0.1",
+  "kind": "plugin_evidence",
+  "id": "pex:dsh-score@0.2.32",
+  "subject": {
+    "name": "dsh-score",
+    "version": "0.2.32"
+  },
+  "source": {
+    "registry": "npm",
+    "tarball_url": "https://registry.npmjs.org/dsh-score/-/dsh-score-0.2.32.tgz",
+    "integrity": "sha512-Yj8qZ/GmJBVZi9RZalWXKkHaKjhhKqZiI3MJ2mRa9XmEEc/IRfZcSSRAMLz5iBxT63TknfnvvtXSitvLFouvzQ==",
+    "published_at": "2026-12-09T14:34:41.806Z",
+    "repo_url": "https://github.com/PerryLink/dsh-score",
+    "commit": "bdbf9361104f34e64a22278c7969e8676272e7df",
+    "commit_source": "npm_gitHead"
+  },
+  "license": {
+    "spdx": "Apache-2.0",
+    "source": "registry"
+  },
+  "maintainers": [
+    {
+      "name": "perrylink",
+      "url": "https://www.npmjs.com/~perrylink"
+    }
+  ],
+  "engines": {
+    "node": "^22.19.0 || >=24.9.0",
+    "dsh": ">=0.2.1-0 <0.3.0 || >=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0"
+  },
+  "links": [
+    {
+      "type": "registry",
+      "url": "https://www.npmjs.com/package/dsh-score",
+      "retrieved_at": "2026-12-14T00:00:00Z"
+    }
+  ],
+  "yank": {
+    "status": "active",
+    "source": "npm"
+  },
+  "review": {
+    "status": "unreviewed"
+  },
+  "collected_at": "2026-12-14T00:00:00Z",
+  "record_hash": "sha256:ed85b75faf2656e8feecdc491a6d75e1ec69206245799eb17d8b54bb7b77ec45"
+}

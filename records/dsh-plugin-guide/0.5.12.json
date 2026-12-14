@@ -1,0 +1,48 @@
+{
+  "schema_version": "0.1",
+  "kind": "plugin_evidence",
+  "id": "pex:dsh-plugin-guide@0.5.12",
+  "subject": {
+    "name": "dsh-plugin-guide",
+    "version": "0.5.12"
+  },
+  "source": {
+    "registry": "npm",
+    "tarball_url": "https://registry.npmjs.org/dsh-plugin-guide/-/dsh-plugin-guide-0.5.12.tgz",
+    "integrity": "sha512-7MrG7sTUCM96jjCHZ5gurBJIU2YWQXfS8vNSpCjZAB9d2UoO36j/kFzuLrs7skILtVdtYt6Kgwb8s82eX9oZvA==",
+    "published_at": "2026-11-23T05:13:36.405Z",
+    "repo_url": "https://github.com/PerryLink/dsh-plugin-guide",
+    "commit": "69cd81efffe7f0b14d3dc8dd12bde7e4160d76a1",
+    "commit_source": "npm_gitHead"
+  },
+  "license": {
+    "spdx": "Apache-2.0",
+    "source": "registry"
+  },
+  "maintainers": [
+    {
+      "name": "perrylink",
+      "url": "https://www.npmjs.com/~perrylink"
+    }
+  ],
+  "engines": {
+    "node": ">=24.9.0",
+    "dsh": ">=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0"
+  },
+  "links": [
+    {
+      "type": "registry",
+      "url": "https://www.npmjs.com/package/dsh-plugin-guide",
+      "retrieved_at": "2026-12-14T00:00:00Z"
+    }
+  ],
+  "yank": {
+    "status": "active",
+    "source": "npm"
+  },
+  "review": {
+    "status": "unreviewed"
+  },
+  "collected_at": "2026-12-14T00:00:00Z",
+  "record_hash": "sha256:efed788555ff594e7d398160d215979e69858ba0fdde219eed1f09c4d4bc49f8"
+}

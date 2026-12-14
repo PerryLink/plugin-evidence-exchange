@@ -1,0 +1,48 @@
+{
+  "schema_version": "0.1",
+  "kind": "plugin_evidence",
+  "id": "pex:dsh-reach@0.1.29",
+  "subject": {
+    "name": "dsh-reach",
+    "version": "0.1.29"
+  },
+  "source": {
+    "registry": "npm",
+    "tarball_url": "https://registry.npmjs.org/dsh-reach/-/dsh-reach-0.1.29.tgz",
+    "integrity": "sha512-pR3YlgOlyHZlMGIvpFsbgC3JQ1ApSFybAaAPY84/JTeVOliV1/BwSWJ1kLnqhS080Y7Dkd2RI6UXQmpxoFeSCw==",
+    "published_at": "2026-12-11T13:56:04.649Z",
+    "repo_url": "https://github.com/PerryLink/dsh-reach",
+    "commit": "93e50d1590d78dc4829cfc7566d80ba37cd69fc2",
+    "commit_source": "npm_gitHead"
+  },
+  "license": {
+    "spdx": "Apache-2.0",
+    "source": "registry"
+  },
+  "maintainers": [
+    {
+      "name": "perrylink",
+      "url": "https://www.npmjs.com/~perrylink"
+    }
+  ],
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": ">=0.2.0-0 <0.4.0-0"
+  },
+  "links": [
+    {
+      "type": "registry",
+      "url": "https://www.npmjs.com/package/dsh-reach",
+      "retrieved_at": "2026-12-14T00:00:00Z"
+    }
+  ],
+  "yank": {
+    "status": "active",
+    "source": "npm"
+  },
+  "review": {
+    "status": "unreviewed"
+  },
+  "collected_at": "2026-12-14T00:00:00Z",
+  "record_hash": "sha256:79b38b9e28437eb38b395fba4837c8846d6413d04f7e2b42520ad030d1b967d5"
+}

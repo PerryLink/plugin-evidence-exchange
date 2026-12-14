@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use Plugin Evidence Exchange, please cite this repository."
+title: "Plugin Evidence Exchange"
+abstract: "Verifiable per-version evidence for DeepSeek Harness plugins: public metadata, source URLs and content hashes. Not a directory, ranking or safety score."
+type: software
+authors:
+  - family-names: PerryLink
+    name: PerryLink
+version: 0.1.0
+license: Apache-2.0
+repository-code: "https://github.com/PerryLink/plugin-evidence-exchange"
+keywords:
+  - deepseek-harness
+  - dsh-plugin
+  - evidence
+  - provenance
+  - sbom
+  - supply-chain

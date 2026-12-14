@@ -1,0 +1,62 @@
+{
+  "name": "plugin-evidence-exchange",
+  "version": "0.1.0",
+  "description": "Independent verifiable evidence for DeepSeek Harness plugins, one record per name@version.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "author": "PerryLink",
+  "homepage": "https://github.com/PerryLink/plugin-evidence-exchange",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PerryLink/plugin-evidence-exchange.git"
+  },
+  "bugs": {
+    "url": "https://github.com/PerryLink/plugin-evidence-exchange/issues"
+  },
+  "bin": {
+    "plugin-evidence-exchange": "./bin/cli.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "schema",
+    "records",
+    "feeds",
+    "collectors",
+    "README.md",
+    "README.zh.md",
+    "LICENSE",
+    "LICENSE-DATA",
+    "NOTICE",
+    "SECURITY.md",
+    "CONTRIBUTING.md",
+    "CHANGELOG.md",
+    "CITATION.cff"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "build": "node bin/cli.mjs build",
+    "check": "node --check src/*.mjs && node --check bin/*.mjs"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "plugin",
+    "evidence",
+    "provenance",
+    "sbom",
+    "supply-chain",
+    "package-metadata",
+    "registry"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

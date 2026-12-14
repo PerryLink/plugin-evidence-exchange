@@ -1,0 +1,48 @@
+{
+  "schema_version": "0.1",
+  "kind": "plugin_evidence",
+  "id": "pex:dsh-defend@0.4.0",
+  "subject": {
+    "name": "dsh-defend",
+    "version": "0.4.0"
+  },
+  "source": {
+    "registry": "npm",
+    "tarball_url": "https://registry.npmjs.org/dsh-defend/-/dsh-defend-0.4.0.tgz",
+    "integrity": "sha512-T73/XIIMU+rRmQgXjTwWZYM8v3C+H8khQtB6nfCI8g14sWb5exKuppkVL2BF0u3tHMRsBu/1QrnPLaD9axKwQw==",
+    "published_at": "2026-12-09T13:09:39.921Z",
+    "repo_url": "https://github.com/PerryLink/dsh-defend",
+    "commit": "3b0473302c86d6fe80330032af5a90992783e2f9",
+    "commit_source": "npm_gitHead"
+  },
+  "license": {
+    "spdx": "Apache-2.0",
+    "source": "registry"
+  },
+  "maintainers": [
+    {
+      "name": "perrylink",
+      "url": "https://www.npmjs.com/~perrylink"
+    }
+  ],
+  "engines": {
+    "node": "^22.19.0 || >=24.9.0",
+    "dsh": ">=0.1.2-rc.1 <0.2.0 || >=0.1.5-alpha.1 <0.2.0 || >=0.1.6-0 <0.2.0 || >=0.1.7-0 <0.2.0 || >=0.2.0-0 <0.3.0 || >=0.2.1-0 <0.3.0 || >=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0"
+  },
+  "links": [
+    {
+      "type": "registry",
+      "url": "https://www.npmjs.com/package/dsh-defend",
+      "retrieved_at": "2026-12-14T00:00:00Z"
+    }
+  ],
+  "yank": {
+    "status": "active",
+    "source": "npm"
+  },
+  "review": {
+    "status": "unreviewed"
+  },
+  "collected_at": "2026-12-14T00:00:00Z",
+  "record_hash": "sha256:a0b4c83ecd46cbfe5e4cd0fb44fb3fc44d850958f989e5a4316ee0a971791b2b"
+}

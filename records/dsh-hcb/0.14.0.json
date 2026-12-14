@@ -1,0 +1,44 @@
+{
+  "schema_version": "0.1",
+  "kind": "plugin_evidence",
+  "id": "pex:dsh-hcb@0.14.0",
+  "subject": {
+    "name": "dsh-hcb",
+    "version": "0.14.0"
+  },
+  "source": {
+    "registry": "npm",
+    "tarball_url": "https://registry.npmjs.org/dsh-hcb/-/dsh-hcb-0.14.0.tgz",
+    "integrity": "sha512-FSlOSdxEZ9BZIR/CzlRGyC5s6DuNS4Tg/iqK0Gw8PlIik3a9xouXrn2BzU4vuq1vjlrnJyYGgIOAJj4wEOA3Lg==",
+    "published_at": "2026-11-15T13:39:10.854Z"
+  },
+  "license": {
+    "spdx": "MIT",
+    "source": "registry"
+  },
+  "maintainers": [
+    {
+      "name": "perrylink",
+      "url": "https://www.npmjs.com/~perrylink"
+    }
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "links": [
+    {
+      "type": "registry",
+      "url": "https://www.npmjs.com/package/dsh-hcb",
+      "retrieved_at": "2026-12-14T00:00:00Z"
+    }
+  ],
+  "yank": {
+    "status": "active",
+    "source": "npm"
+  },
+  "review": {
+    "status": "unreviewed"
+  },
+  "collected_at": "2026-12-14T00:00:00Z",
+  "record_hash": "sha256:f0cee74aeacf9e3be382c5bb44fa86b118487f763613d34a0bafbf57e893a89c"
+}

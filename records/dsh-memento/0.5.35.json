@@ -1,0 +1,48 @@
+{
+  "schema_version": "0.1",
+  "kind": "plugin_evidence",
+  "id": "pex:dsh-memento@0.5.35",
+  "subject": {
+    "name": "dsh-memento",
+    "version": "0.5.35"
+  },
+  "source": {
+    "registry": "npm",
+    "tarball_url": "https://registry.npmjs.org/dsh-memento/-/dsh-memento-0.5.35.tgz",
+    "integrity": "sha512-Kae602mEAjdixKs1HG7HrlEV8rrYuRhnXD0uDvc7hqFngtPpclPh7nGtF5VC+0dy70ksO7yPdg7/ghkgeGiKbw==",
+    "published_at": "2026-11-24T10:55:15.558Z",
+    "repo_url": "https://github.com/PerryLink/dsh-memento",
+    "commit": "70094e0a6f59cb114cf19df93c9bb8d55b8853d6",
+    "commit_source": "npm_gitHead"
+  },
+  "license": {
+    "spdx": "Apache-2.0",
+    "source": "registry"
+  },
+  "maintainers": [
+    {
+      "name": "perrylink",
+      "url": "https://www.npmjs.com/~perrylink"
+    }
+  ],
+  "engines": {
+    "node": "^22.19.0 || >=24.9.0",
+    "dsh": ">=0.2.0-0 <0.4.0-0"
+  },
+  "links": [
+    {
+      "type": "registry",
+      "url": "https://www.npmjs.com/package/dsh-memento",
+      "retrieved_at": "2026-12-14T00:00:00Z"
+    }
+  ],
+  "yank": {
+    "status": "active",
+    "source": "npm"
+  },
+  "review": {
+    "status": "unreviewed"
+  },
+  "collected_at": "2026-12-14T00:00:00Z",
+  "record_hash": "sha256:026c5cabae59fc819025b78600bcf3d22b45b6ee8228fc9c6b505a7732493ec7"
+}

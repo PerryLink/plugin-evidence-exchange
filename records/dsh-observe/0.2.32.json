@@ -1,0 +1,48 @@
+{
+  "schema_version": "0.1",
+  "kind": "plugin_evidence",
+  "id": "pex:dsh-observe@0.2.32",
+  "subject": {
+    "name": "dsh-observe",
+    "version": "0.2.32"
+  },
+  "source": {
+    "registry": "npm",
+    "tarball_url": "https://registry.npmjs.org/dsh-observe/-/dsh-observe-0.2.32.tgz",
+    "integrity": "sha512-X+xF3zxh1XcKDaogjWqfgCJeFfPY3MgahCkVkJ1hraWaIyvpaOHV4Yh+e7ZdtBT9JkYGwxd37IUk7BKoDYB8Iw==",
+    "published_at": "2026-12-09T14:38:55.172Z",
+    "repo_url": "https://github.com/PerryLink/dsh-observe",
+    "commit": "9362b80214d293e476f4411de7bb8c1849df9309",
+    "commit_source": "npm_gitHead"
+  },
+  "license": {
+    "spdx": "Apache-2.0",
+    "source": "registry"
+  },
+  "maintainers": [
+    {
+      "name": "perrylink",
+      "url": "https://www.npmjs.com/~perrylink"
+    }
+  ],
+  "engines": {
+    "node": "^22.19.0 || >=24.9.0",
+    "dsh": ">=0.2.1-0 <0.3.0 || >=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0"
+  },
+  "links": [
+    {
+      "type": "registry",
+      "url": "https://www.npmjs.com/package/dsh-observe",
+      "retrieved_at": "2026-12-14T00:00:00Z"
+    }
+  ],
+  "yank": {
+    "status": "active",
+    "source": "npm"
+  },
+  "review": {
+    "status": "unreviewed"
+  },
+  "collected_at": "2026-12-14T00:00:00Z",
+  "record_hash": "sha256:989de8b350be80b5376f5796d28945f2f7a735369dfadbbba43d49a2340afd4d"
+}

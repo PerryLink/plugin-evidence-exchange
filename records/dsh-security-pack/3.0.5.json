@@ -1,0 +1,48 @@
+{
+  "schema_version": "0.1",
+  "kind": "plugin_evidence",
+  "id": "pex:dsh-security-pack@3.0.5",
+  "subject": {
+    "name": "dsh-security-pack",
+    "version": "3.0.5"
+  },
+  "source": {
+    "registry": "npm",
+    "tarball_url": "https://registry.npmjs.org/dsh-security-pack/-/dsh-security-pack-3.0.5.tgz",
+    "integrity": "sha512-fHE1ReI3L/8PrA61yitayP6Plfk++h9d/MFZJtbDRFUIt15DxbAel6l4lRJqVQNiYLaoAw2kfR4C0nF6KgTdwg==",
+    "published_at": "2026-11-26T04:26:14.504Z",
+    "repo_url": "https://github.com/PerryLink/dsh-security-pack",
+    "commit": "5643ed015dd1703286007801f988a685878cd678",
+    "commit_source": "npm_gitHead"
+  },
+  "license": {
+    "spdx": "Apache-2.0",
+    "source": "registry"
+  },
+  "maintainers": [
+    {
+      "name": "perrylink",
+      "url": "https://www.npmjs.com/~perrylink"
+    }
+  ],
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": ">=0.2.0-0 <0.4.0-0"
+  },
+  "links": [
+    {
+      "type": "registry",
+      "url": "https://www.npmjs.com/package/dsh-security-pack",
+      "retrieved_at": "2026-12-14T00:00:00Z"
+    }
+  ],
+  "yank": {
+    "status": "active",
+    "source": "npm"
+  },
+  "review": {
+    "status": "unreviewed"
+  },
+  "collected_at": "2026-12-14T00:00:00Z",
+  "record_hash": "sha256:1aea9126c0c29c3a392481385d44a593443a261df8fe0d0dc2199fa2a8619c14"
+}

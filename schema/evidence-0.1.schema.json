@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/PerryLink/plugin-evidence-exchange/schema/evidence-0.1.schema.json",
+  "title": "Plugin Evidence Exchange record v0.1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "kind",
+    "id",
+    "subject",
+    "source",
+    "license",
+    "yank",
+    "review",
+    "collected_at",
+    "record_hash"
+  ],
+  "properties": {
+    "schema_version": { "const": "0.1" },
+    "kind": { "const": "plugin_evidence" },
+    "id": { "type": "string", "pattern": "^pex:.+@.+$" },
+    "subject": {
+      "type": "object",
+      "required": ["name", "version"],
+      "properties": {
+        "name": { "type": "string" },
+        "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][0-9A-Za-z.-]+)?$" }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["registry", "tarball_url", "integrity", "published_at"],
+      "properties": {
+        "registry": { "const": "npm" },
+        "tarball_url": { "type": "string", "format": "uri" },
+        "integrity": { "type": "string" },
+        "published_at": { "type": "string", "format": "date-time" },
+        "repo_url": { "type": "string", "format": "uri" },
+        "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "commit_source": { "enum": ["npm_gitHead", "github_api", "manual"] }
+      }
+    },
+    "license": {
+      "type": "object",
+      "required": ["spdx", "source"],
+      "properties": {
+        "spdx": { "type": "string" },
+        "source": { "enum": ["package.json", "license_file", "registry", "manual", "none"] }
+      }
+    },
+    "maintainers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string" },
+          "url": { "type": "string", "format": "uri" }
+        }
+      }
+    },
+    "engines": {
+      "type": "object",
+      "properties": {
+        "dsh": { "type": "string" },
+        "node": { "type": "string" }
+      }
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "url"],
+        "properties": {
+          "type": { "enum": ["registry", "repository", "homepage", "issue", "other"] },
+          "url": { "type": "string", "format": "uri" },
+          "retrieved_at": { "type": "string", "format": "date-time" }
+        }
+      }
+    },
+    "sboms": { "type": "array", "items": { "type": "object" } },
+    "provenance": { "type": "array", "items": { "type": "object" } },
+    "scans": { "type": "array", "items": { "type": "object" } },
+    "audits": { "type": "array", "items": { "type": "object" } },
+    "advisories": { "type": "array", "items": { "type": "object" } },
+    "advisory_feed": {
+      "type": "object",
+      "required": ["url", "sha256"],
+      "properties": {
+        "url": { "type": "string", "format": "uri" },
+        "sha256": { "type": "string" },
+        "published_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "refs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["project", "type", "id", "url"],
+        "properties": {
+          "project": { "type": "string" },
+          "type": { "type": "string" },
+          "id": { "type": "string" },
+          "url": { "type": "string", "format": "uri" },
+          "sha256": { "type": "string" },
+          "checked_at": { "type": "string", "format": "date-time" }
+        }
+      }
+    },
+    "yank": {
+      "type": "object",
+      "required": ["status", "source"],
+      "properties": {
+        "status": { "enum": ["active", "deprecated", "yanked", "unknown"] },
+        "source": { "enum": ["npm", "maintainer", "manual"] },
+        "at": { "type": "string", "format": "date-time" },
+        "reason": { "type": "string" }
+      }
+    },
+    "review": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": { "enum": ["unreviewed", "pending", "reviewed", "flagged", "stale"] },
+        "by": { "type": "string" },
+        "at": { "type": "string", "format": "date-time" },
+        "url": { "type": "string", "format": "uri" }
+      }
+    },
+    "collected_at": { "type": "string", "format": "date-time" },
+    "record_hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": "0.1",
+  "kind": "plugin_evidence",
+  "id": "pex:dsh-auto-review@0.15.6",
+  "subject": {
+    "name": "dsh-auto-review",
+    "version": "0.15.6"
+  },
+  "source": {
+    "registry": "npm",
+    "tarball_url": "https://registry.npmjs.org/dsh-auto-review/-/dsh-auto-review-0.15.6.tgz",
+    "integrity": "sha512-s0ksfOJNvYBtDNvckMAK2X0gygsu2MKvwkOa4dZwEALPKnF6sf2z5Doo9gJqJ6QRuv3BIp2aiPCxWisZYWazSw==",
+    "published_at": "2026-12-09T13:34:22.068Z",
+    "repo_url": "https://github.com/PerryLink/dsh-auto-review",
+    "commit": "cc7829d985b79a694ecc1c15dd4ed8b347661759",
+    "commit_source": "npm_gitHead"
+  },
+  "license": {
+    "spdx": "Apache-2.0",
+    "source": "registry"
+  },
+  "maintainers": [
+    {
+      "name": "perrylink",
+      "url": "https://www.npmjs.com/~perrylink"
+    }
+  ],
+  "engines": {
+    "node": "^24.22.3 || >=26.13.1",
+    "dsh": ">=0.2.2-0 <0.3.0"
+  },
+  "links": [
+    {
+      "type": "registry",
+      "url": "https://www.npmjs.com/package/dsh-auto-review",
+      "retrieved_at": "2026-12-14T00:00:00Z"
+    }
+  ],
+  "yank": {
+    "status": "active",
+    "source": "npm"
+  },
+  "review": {
+    "status": "unreviewed"
+  },
+  "collected_at": "2026-12-14T00:00:00Z",
+  "record_hash": "sha256:42e9c8dcb402dbb4bcad53c11130cd5d302ff9aa9db7a088f6d7c831f2358fed"
+}

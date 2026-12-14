@@ -1,0 +1,48 @@
+{
+  "schema_version": "0.1",
+  "kind": "plugin_evidence",
+  "id": "pex:dsh-mask@0.2.31",
+  "subject": {
+    "name": "dsh-mask",
+    "version": "0.2.31"
+  },
+  "source": {
+    "registry": "npm",
+    "tarball_url": "https://registry.npmjs.org/dsh-mask/-/dsh-mask-0.2.31.tgz",
+    "integrity": "sha512-EmquK0fkIiji5q2CKYGAXlz2+hODmTwd6XOaa9evbZbBuRshO5tS7iSgpxXJ5N83wNrYpN9HmPmYndRlEISuKw==",
+    "published_at": "2026-12-09T14:32:11.787Z",
+    "repo_url": "https://github.com/PerryLink/dsh-mask",
+    "commit": "78007616e361cc22ae08729f76b7a15cf6d7e57c",
+    "commit_source": "npm_gitHead"
+  },
+  "license": {
+    "spdx": "Apache-2.0",
+    "source": "registry"
+  },
+  "maintainers": [
+    {
+      "name": "perrylink",
+      "url": "https://www.npmjs.com/~perrylink"
+    }
+  ],
+  "engines": {
+    "node": "^22.19.0 || >=24.9.0",
+    "dsh": ">=0.2.3-0 <0.3.0"
+  },
+  "links": [
+    {
+      "type": "registry",
+      "url": "https://www.npmjs.com/package/dsh-mask",
+      "retrieved_at": "2026-12-14T00:00:00Z"
+    }
+  ],
+  "yank": {
+    "status": "active",
+    "source": "npm"
+  },
+  "review": {
+    "status": "unreviewed"
+  },
+  "collected_at": "2026-12-14T00:00:00Z",
+  "record_hash": "sha256:48beab782643470ddf4ddc1a96e2cd024b4d48a2b0127ef4442b8e7b8b0f13b8"
+}

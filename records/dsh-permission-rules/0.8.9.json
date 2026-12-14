@@ -1,0 +1,48 @@
+{
+  "schema_version": "0.1",
+  "kind": "plugin_evidence",
+  "id": "pex:dsh-permission-rules@0.8.9",
+  "subject": {
+    "name": "dsh-permission-rules",
+    "version": "0.8.9"
+  },
+  "source": {
+    "registry": "npm",
+    "tarball_url": "https://registry.npmjs.org/dsh-permission-rules/-/dsh-permission-rules-0.8.9.tgz",
+    "integrity": "sha512-OHIwDXJcqfV2VYQO2vBS7O9R30sYt5hK5iJRDlBE54kpoJzdkzQc1xuFwp4wA3MSZqMdsHYeK3gm0KYJN5OKNA==",
+    "published_at": "2026-12-09T13:35:57.000Z",
+    "repo_url": "https://github.com/PerryLink/dsh-permission-rules",
+    "commit": "61254c04fe8c0a44186d47258375a24e92cb7795",
+    "commit_source": "npm_gitHead"
+  },
+  "license": {
+    "spdx": "Apache-2.0",
+    "source": "registry"
+  },
+  "maintainers": [
+    {
+      "name": "perrylink",
+      "url": "https://www.npmjs.com/~perrylink"
+    }
+  ],
+  "engines": {
+    "node": "^24.22.3 || >=26.13.1",
+    "dsh": ">=0.2.2-0 <0.3.0"
+  },
+  "links": [
+    {
+      "type": "registry",
+      "url": "https://www.npmjs.com/package/dsh-permission-rules",
+      "retrieved_at": "2026-12-14T00:00:00Z"
+    }
+  ],
+  "yank": {
+    "status": "active",
+    "source": "npm"
+  },
+  "review": {
+    "status": "unreviewed"
+  },
+  "collected_at": "2026-12-14T00:00:00Z",
+  "record_hash": "sha256:0069492947d0d5bed82c08a6f2e45f822fbbc65e6c8034bb3e0706cbc482a1ab"
+}

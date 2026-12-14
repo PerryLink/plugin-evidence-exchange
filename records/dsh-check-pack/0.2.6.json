@@ -1,0 +1,48 @@
+{
+  "schema_version": "0.1",
+  "kind": "plugin_evidence",
+  "id": "pex:dsh-check-pack@0.2.6",
+  "subject": {
+    "name": "dsh-check-pack",
+    "version": "0.2.6"
+  },
+  "source": {
+    "registry": "npm",
+    "tarball_url": "https://registry.npmjs.org/dsh-check-pack/-/dsh-check-pack-0.2.6.tgz",
+    "integrity": "sha512-4kR9Y3VHVMDYm6TVmK+8T4c7u8gcKCEuNWZNmls6x+wBIivjJ+hZR4K9vq2SLZOGwz/qZUuYAMui3zFIkgLC5g==",
+    "published_at": "2026-12-08T15:41:49.226Z",
+    "repo_url": "https://github.com/PerryLink/dsh-check-pack",
+    "commit": "7f04d6dad4e738f5e91cd323cb718ecd2c3065c2",
+    "commit_source": "npm_gitHead"
+  },
+  "license": {
+    "spdx": "Apache-2.0",
+    "source": "registry"
+  },
+  "maintainers": [
+    {
+      "name": "perrylink",
+      "url": "https://www.npmjs.com/~perrylink"
+    }
+  ],
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": ">=0.2.1-0 <0.3.0 || >=0.2.3-0 <0.3.0-0"
+  },
+  "links": [
+    {
+      "type": "registry",
+      "url": "https://www.npmjs.com/package/dsh-check-pack",
+      "retrieved_at": "2026-12-14T00:00:00Z"
+    }
+  ],
+  "yank": {
+    "status": "active",
+    "source": "npm"
+  },
+  "review": {
+    "status": "unreviewed"
+  },
+  "collected_at": "2026-12-14T00:00:00Z",
+  "record_hash": "sha256:f582ef037294eef4a69b864d28685d7c34418f7ac381ccae17cff8290a585825"
+}
