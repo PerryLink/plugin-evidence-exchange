@@ -51,6 +51,7 @@ Requires Node.js 22 or newer. No runtime dependencies.
 
 ```sh
 plugin-evidence-exchange validate feeds/v0.1/evidence.jsonl
+plugin-evidence-exchange verify-feed feeds/v0.1
 plugin-evidence-exchange verify records/dsh-hcb/0.14.0.json
 plugin-evidence-exchange verify records/dsh-hcb/0.14.0.json --online
 plugin-evidence-exchange summary feeds/v0.1/evidence.jsonl
@@ -58,7 +59,23 @@ plugin-evidence-exchange diff a.json b.json
 plugin-evidence-exchange build --records records --out feeds/v0.1
 ```
 
-`verify --online` downloads the npm tarball and compares its SHA-512 integrity with `source.integrity`. It does not unpack, install or execute it.
+`validate` re-checks every record against
+[`schema/evidence-0.1.schema.json`](schema/evidence-0.1.schema.json) plus the
+semantic rules (exact id, record hash, well-formed SRI, npm registry tarball URL).
+`verify-feed <dir>` checks that `index.json`'s `count` and `records_sha256` match
+`evidence.jsonl`, so a truncated or edited feed is rejected.
+
+`verify --online` downloads the npm tarball and compares its SHA-512 integrity
+with `source.integrity`. It only fetches the exact
+`https://registry.npmjs.org/<name>/-/<file>-<version>.tgz` URL for the record's
+`subject`, rejects redirects off that host, and requires a well-formed SRI value
+containing a `sha512-` token. It does not unpack, install or execute the tarball
+and it is content-integrity checking, not signature verification.
+
+`diff` validates both inputs and compares every canonical record field except
+`record_hash`, so changes to `maintainers`, `license.source`, `links`,
+`source.published_at`, `yank`, `review`, `sboms` or unknown extra fields are
+reported, not just a fixed field whitelist.
 
 ## Record
 
@@ -98,7 +115,7 @@ Directories already solve discovery and install UI. This project is a **data lay
 
 - Records describe public metadata at `collected_at`; they can become stale.
 - npm metadata is self-declared; integrity proves content identity, not safety.
-- No signature is produced in v0.1; the feed is anchored by a Git release and `records_sha256`.
+- No signature is produced in v0.1; the feed is anchored by a Git release and `records_sha256`, and `verify-feed` checks that anchor.
 - This is not a vulnerability database. For advisories, see the planned Plugin Advisory Database or the plugin author.
 
 ## Roadmap

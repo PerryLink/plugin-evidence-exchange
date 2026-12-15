@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-import { readRecordsFile, readRecordsDir, diffRecords, summarize, buildFeed } from '../src/feed.mjs'
+import { readRecordsFile, readRecordsDir, diffRecords, summarize, buildFeed, verifyFeedDir } from '../src/feed.mjs'
 import { validateRecords, coverage } from '../src/validate.mjs'
-import { createHash } from 'node:crypto'
+import { verifyOnline } from '../src/online.mjs'
 import { resolve } from 'node:path'
 
 const VERSION = '0.1.0'
@@ -12,6 +12,7 @@ function usage() {
 Usage:
   plugin-evidence-exchange validate <record-or-feed>
   plugin-evidence-exchange verify <record-or-feed> [--online] [--json]
+  plugin-evidence-exchange verify-feed <feed-dir> [--json]
   plugin-evidence-exchange diff <a> <b> [--json]
   plugin-evidence-exchange summary <record-or-feed> [--json]
   plugin-evidence-exchange build [--records <dir>] [--out <dir>]
@@ -32,24 +33,6 @@ function load(path) {
   } catch (error) {
     console.error(`Cannot read ${path}: ${error.message}`)
     process.exit(2)
-  }
-}
-
-async function verifyOnline(record) {
-  try {
-    const response = await fetch(record.source.tarball_url, { redirect: 'follow' })
-    if (!response.ok) return { ok: false, reason: `HTTP ${response.status}` }
-    const buffer = Buffer.from(await response.arrayBuffer())
-    const actual = `sha512-${createHash('sha512').update(buffer).digest('base64')}`
-    const expected = String(record.source.integrity).split(/\s+/)
-    return {
-      ok: expected.includes(actual),
-      actual,
-      expected: record.source.integrity,
-      bytes: buffer.length
-    }
-  } catch (error) {
-    return { ok: false, reason: error.message }
   }
 }
 
@@ -104,6 +87,15 @@ if (command === 'diff') {
   }
   const left = load(first)
   const right = load(second)
+  const sideErrors = [
+    ...validateRecords(left).map((error) => `a: ${error}`),
+    ...validateRecords(right).map((error) => `b: ${error}`)
+  ]
+  if (sideErrors.length) {
+    console.error(`Invalid records (${sideErrors.length}):`)
+    for (const error of sideErrors) console.error(`- ${error}`)
+    process.exit(1)
+  }
   const diff = diffRecords(left, right)
   if (args.includes('--json')) console.log(JSON.stringify(diff, null, 2))
   else {
@@ -114,6 +106,25 @@ if (command === 'diff') {
   }
   const hasDiff = diff.added.length + diff.removed.length + diff.changed.length > 0
   process.exit(hasDiff ? 1 : 0)
+}
+
+if (command === 'verify-feed') {
+  let result
+  try {
+    result = verifyFeedDir(resolve(first))
+  } catch (error) {
+    console.error(`Cannot verify feed: ${error.message}`)
+    process.exit(2)
+  }
+  if (args.includes('--json')) {
+    console.log(JSON.stringify(result, null, 2))
+  } else if (result.ok) {
+    console.log(`Feed OK: ${result.count} record(s); records_sha256=${result.records_sha256}`)
+  } else {
+    console.error(`Feed verification failed (${result.errors.length}):`)
+    for (const error of result.errors) console.error(`- ${error}`)
+  }
+  process.exit(result.ok ? 0 : 1)
 }
 
 const records = load(first)

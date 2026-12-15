@@ -1,7 +1,12 @@
+import { readFileSync } from 'node:fs'
 import { recordHash } from './canonical.mjs'
 
 const VERSION_RE = /^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/
 const HASH_RE = /^sha256:[0-9a-f]{64}$/
+const SRI_DIGEST_BYTES = { sha1: 20, sha256: 32, sha384: 48, sha512: 64 }
+const RECORD_SCHEMA = JSON.parse(
+  readFileSync(new URL('../schema/evidence-0.1.schema.json', import.meta.url), 'utf8')
+)
 
 export const YANK_STATUSES = ['active', 'deprecated', 'yanked', 'unknown']
 export const REVIEW_STATUSES = ['unreviewed', 'pending', 'reviewed', 'flagged', 'stale']
@@ -12,6 +17,131 @@ function isObject(value) {
 
 function isHttpUrl(value) {
   return typeof value === 'string' && /^https?:\/\//.test(value)
+}
+
+export function isValidSri(value) {
+  if (typeof value !== 'string') return false
+  const tokens = value.trim().split(/\s+/).filter(Boolean)
+  if (!tokens.length) return false
+  return tokens.every((token) => {
+    const dash = token.indexOf('-')
+    if (dash <= 0) return false
+    const algorithm = token.slice(0, dash)
+    const digest = token.slice(dash + 1)
+    const expectedBytes = SRI_DIGEST_BYTES[algorithm]
+    if (!expectedBytes) return false
+    if (!/^[A-Za-z0-9+/]+={0,2}$/.test(digest)) return false
+    const decoded = Buffer.from(digest, 'base64')
+    if (decoded.length !== expectedBytes) return false
+    return decoded.toString('base64').replace(/=+$/, '') === digest.replace(/=+$/, '')
+  })
+}
+
+function matchesType(value, type) {
+  if (type === 'null') return value === null
+  if (type === 'integer') return typeof value === 'number' && Number.isInteger(value)
+  if (type === 'number') return typeof value === 'number' && Number.isFinite(value)
+  if (type === 'array') return Array.isArray(value)
+  if (type === 'object') return value !== null && typeof value === 'object' && !Array.isArray(value)
+  return typeof value === type
+}
+
+function matchesFormat(value, format) {
+  if (typeof value !== 'string') return false
+  if (format === 'uri') {
+    try {
+      return Boolean(new URL(value).protocol)
+    } catch {
+      return false
+    }
+  }
+  if (format === 'date-time') {
+    if (!/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/.test(value)) return false
+    return !Number.isNaN(Date.parse(value))
+  }
+  return true
+}
+
+export function validateSchema(value, schema = RECORD_SCHEMA, path = '$') {
+  const errors = []
+  if (schema?.const !== undefined && value !== schema.const) {
+    errors.push(`${path} must equal ${JSON.stringify(schema.const)}`)
+    return errors
+  }
+  if (Array.isArray(schema?.enum) && !schema.enum.includes(value)) {
+    errors.push(`${path} must be one of: ${schema.enum.join(', ')}`)
+  }
+  if (schema?.type !== undefined) {
+    const types = Array.isArray(schema.type) ? schema.type : [schema.type]
+    if (!types.some((type) => matchesType(value, type))) {
+      errors.push(`${path} must be ${types.join(' or ')}`)
+      return errors
+    }
+  }
+  if (typeof value === 'string') {
+    if (typeof schema?.pattern === 'string' && !new RegExp(schema.pattern).test(value)) {
+      errors.push(`${path} must match ${schema.pattern}`)
+    }
+    if (typeof schema?.format === 'string' && !matchesFormat(value, schema.format)) {
+      errors.push(`${path} must be a valid ${schema.format}`)
+    }
+  }
+  if (Array.isArray(value)) {
+    if (typeof schema?.minItems === 'number' && value.length < schema.minItems) {
+      errors.push(`${path} must contain at least ${schema.minItems} item(s)`)
+    }
+    if (schema?.items) {
+      value.forEach((item, index) => {
+        errors.push(...validateSchema(item, schema.items, `${path}[${index}]`))
+      })
+    }
+  } else if (value !== null && typeof value === 'object') {
+    for (const required of schema?.required || []) {
+      if (!Object.hasOwn(value, required)) errors.push(`${path}.${required} is required`)
+    }
+    const properties = schema?.properties || {}
+    if (schema?.additionalProperties === false) {
+      for (const key of Object.keys(value)) {
+        if (!Object.hasOwn(properties, key)) errors.push(`${path}.${key} is not allowed`)
+      }
+    }
+    for (const [key, childSchema] of Object.entries(properties)) {
+      if (Object.hasOwn(value, key)) {
+        errors.push(...validateSchema(value[key], childSchema, `${path}.${key}`))
+      }
+    }
+  }
+  return errors
+}
+
+export function npmTarballUrlIssue(url, name, version) {
+  if (typeof name !== 'string' || !name || typeof version !== 'string' || !version) {
+    return 'source.tarball_url cannot be checked without a valid subject.name and subject.version'
+  }
+  let parsed
+  try {
+    parsed = new URL(url)
+  } catch {
+    return 'source.tarball_url must be a valid URL'
+  }
+  if (parsed.protocol !== 'https:' || parsed.hostname !== 'registry.npmjs.org' || parsed.port) {
+    return 'source.tarball_url must use https://registry.npmjs.org'
+  }
+  if (parsed.username || parsed.password || parsed.search || parsed.hash) {
+    return 'source.tarball_url must not carry credentials, query or fragment'
+  }
+  let decoded
+  try {
+    decoded = decodeURIComponent(parsed.pathname)
+  } catch {
+    return 'source.tarball_url path is not valid percent-encoding'
+  }
+  const shortName = name.startsWith('@') ? name.split('/')[1] : name
+  const expected = `/${name}/-/${shortName}-${version}.tgz`
+  if (decoded !== expected) {
+    return `source.tarball_url path must be ${expected}`
+  }
+  return null
 }
 
 export function coverage(record) {
@@ -55,9 +185,16 @@ export function validateRecord(record) {
   }
 
   if (record.source?.registry !== 'npm') add('source.registry must be "npm"')
-  if (!isHttpUrl(record.source?.tarball_url)) add('source.tarball_url must be an http(s) URL')
+  if (!isHttpUrl(record.source?.tarball_url)) {
+    add('source.tarball_url must be an http(s) URL')
+  } else {
+    const issue = npmTarballUrlIssue(record.source.tarball_url, name, version)
+    if (issue) add(issue)
+  }
   if (typeof record.source?.integrity !== 'string' || !record.source.integrity) {
     add('source.integrity must be an SRI string')
+  } else if (!isValidSri(record.source.integrity)) {
+    add('source.integrity must be a well-formed SRI string (e.g. sha512-<base64>)')
   }
   if (!record.source?.published_at || Number.isNaN(Date.parse(record.source.published_at))) {
     add('source.published_at must be a valid timestamp')
@@ -138,7 +275,9 @@ export function validateRecord(record) {
     if (!isObject(record.advisory_feed)) add('advisory_feed must be an object')
     else {
       if (!isHttpUrl(record.advisory_feed.url)) add('advisory_feed.url must be an http(s) URL')
-      if (typeof record.advisory_feed.sha256 !== 'string') add('advisory_feed.sha256 must be a string')
+      if (typeof record.advisory_feed.sha256 !== 'string' || !/^[0-9a-f]{64}$/.test(record.advisory_feed.sha256)) {
+        add('advisory_feed.sha256 must be 64 lowercase hex characters')
+      }
     }
   }
 
@@ -152,9 +291,12 @@ export function validateRecords(records) {
   }
   const ids = new Set()
   for (const [i, record] of records.entries()) {
+    for (const error of validateSchema(record, RECORD_SCHEMA, `records[${i}]`)) errors.push(error)
     for (const error of validateRecord(record)) errors.push(`records[${i}]: ${error}`)
-    if (ids.has(record.id)) errors.push(`duplicate id: ${record.id}`)
-    ids.add(record.id)
+    if (record && typeof record === 'object' && typeof record.id === 'string') {
+      if (ids.has(record.id)) errors.push(`duplicate id: ${record.id}`)
+      ids.add(record.id)
+    }
   }
   return errors
 }

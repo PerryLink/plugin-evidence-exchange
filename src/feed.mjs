@@ -1,7 +1,9 @@
 import { readFileSync, readdirSync, statSync, mkdirSync, writeFileSync } from 'node:fs'
-import { join, relative } from 'node:path'
+import { join } from 'node:path'
 import { canonicalize, sha256Hex } from './canonical.mjs'
 import { coverage, validateRecords } from './validate.mjs'
+
+const SHA256_PREFIX_RE = /^sha256:[0-9a-f]{64}$/
 
 export function parseRecordsText(text) {
   const trimmed = text.trim()
@@ -33,37 +35,43 @@ export function readRecordsDir(dir) {
   return out
 }
 
-function getField(record, path) {
-  return path.split('.').reduce((value, key) => (value == null ? undefined : value[key]), record)
-}
-
 export function diffRecords(left, right) {
   const leftMap = new Map(left.map((r) => [r.id, r]))
   const rightMap = new Map(right.map((r) => [r.id, r]))
   const added = right.filter((r) => !leftMap.has(r.id)).map((r) => r.id)
   const removed = left.filter((r) => !rightMap.has(r.id)).map((r) => r.id)
-  const fields = [
-    'license.spdx',
-    'source.integrity',
-    'source.commit',
-    'source.repo_url',
-    'engines',
-    'yank.status',
-    'review.status',
-    'advisories',
-    'refs'
-  ]
   const changed = []
   for (const [id, l] of leftMap) {
     const r = rightMap.get(id)
     if (!r) continue
     const diffs = []
-    for (const field of fields) {
-      if (JSON.stringify(getField(l, field)) !== JSON.stringify(getField(r, field))) diffs.push(field)
+    const keys = new Set([...Object.keys(l), ...Object.keys(r)])
+    keys.delete('record_hash')
+    for (const key of [...keys].sort()) {
+      diffValues(l[key], r[key], key, diffs)
     }
     if (diffs.length) changed.push({ id, fields: diffs })
   }
   return { added, removed, changed }
+}
+
+function diffValues(left, right, path, out) {
+  if (canonicalize(left) === canonicalize(right)) return
+  if (
+    left !== null &&
+    right !== null &&
+    typeof left === 'object' &&
+    typeof right === 'object' &&
+    !Array.isArray(left) &&
+    !Array.isArray(right)
+  ) {
+    const keys = new Set([...Object.keys(left), ...Object.keys(right)])
+    for (const key of [...keys].sort()) {
+      diffValues(left[key], right[key], `${path}.${key}`, out)
+    }
+    return
+  }
+  out.push(path)
 }
 
 export function summarize(records) {
@@ -155,5 +163,36 @@ export function buildFeed(records, outDir, generatedAt = new Date().toISOString(
     count: sorted.length,
     records_sha256: index.records_sha256,
     files: ['evidence.jsonl', 'index.json', 'evidence.csv']
+  }
+}
+
+export function verifyFeedDir(dir) {
+  const index = JSON.parse(readFileSync(join(dir, 'index.json'), 'utf8'))
+  const records = readRecordsFile(join(dir, 'evidence.jsonl'))
+  const errors = []
+  if (!index || index.schema_version !== '0.1') errors.push('index.schema_version must be "0.1"')
+  if (!index || !Number.isInteger(index.count) || index.count < 0) {
+    errors.push('index.count must be a non-negative integer')
+  } else if (index.count !== records.length) {
+    errors.push(`index.count is ${index.count} but evidence.jsonl has ${records.length} record(s)`)
+  }
+  if (!index || typeof index.records_sha256 !== 'string' || !SHA256_PREFIX_RE.test(index.records_sha256)) {
+    errors.push('index.records_sha256 must be sha256:<64 lowercase hex>')
+  }
+  errors.push(...validateRecords(records))
+
+  const sorted = [...records].sort((a, b) => String(a?.id ?? '').localeCompare(String(b?.id ?? '')))
+  const jsonl = sorted.map((record) => canonicalize(record)).join('\n') + '\n'
+  const actual = `sha256:${sha256Hex(jsonl)}`
+  if (index && typeof index.records_sha256 === 'string' && index.records_sha256 !== actual) {
+    errors.push(`index.records_sha256 ${index.records_sha256} does not match evidence.jsonl (${actual})`)
+  }
+  return {
+    ok: errors.length === 0,
+    dir,
+    count: records.length,
+    records_sha256: actual,
+    expected_records_sha256: index?.records_sha256 ?? null,
+    errors
   }
 }

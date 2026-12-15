@@ -36,6 +36,7 @@ plugin-evidence-exchange --version
 
 ```sh
 plugin-evidence-exchange validate feeds/v0.1/evidence.jsonl
+plugin-evidence-exchange verify-feed feeds/v0.1
 plugin-evidence-exchange verify records/dsh-hcb/0.14.0.json
 plugin-evidence-exchange verify records/dsh-hcb/0.14.0.json --online
 plugin-evidence-exchange summary feeds/v0.1/evidence.jsonl
@@ -43,7 +44,11 @@ plugin-evidence-exchange diff a.json b.json
 plugin-evidence-exchange build --records records --out feeds/v0.1
 ```
 
-`verify --online` 下载 npm tarball 并比较 SHA-512 integrity，不解包、不安装、不执行。
+`validate` 会执行自带 schema 并做语义校验（精确 id、record hash、SRI 格式、npm registry tarball URL）；`verify-feed <dir>` 校验 `index.json` 的 `count` 与 `records_sha256` 是否匹配 `evidence.jsonl`。
+
+`verify --online` 只接受与 `subject` 精确对应的 `https://registry.npmjs.org/...` tarball 地址，拒绝跳转到其他主机，并要求 integrity 是含 `sha512-` token 的合法 SRI；换取后比较 SHA-512，不解包、不安装、不执行。
+
+`diff` 会先校验两侧记录，再比较除 `record_hash` 外的全部规范字段（maintainers、license.source、links、published_at、yank、review、sboms 及未知扩展字段）。
 
 ## 记录与覆盖度
 
@@ -64,7 +69,7 @@ schema 见 [`schema/evidence-0.1.schema.json`](schema/evidence-0.1.schema.json)�
 
 - 记录是 `collected_at` 时的公开元数据，可能过期。
 - npm 元数据是自声明；integrity 证明内容一致，不证明安全。
-- v0.1 不签名；feed 以 Git release 与 `records_sha256` 锚定。
+- v0.1 不签名；feed 以 Git release 与 `records_sha256` 锚定，`verify-feed` 校验该锚定。
 - 不是漏洞库。
 
 ## 许可
