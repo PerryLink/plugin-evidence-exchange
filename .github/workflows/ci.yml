@@ -7,9 +7,16 @@ on:
 jobs:
   test:
     strategy:
+      # macOS runners were repeatedly unavailable, cancelling the older macOS
+      # job and making a green code path look red.  Node 22 remains covered on
+      # Ubuntu and Windows; macOS runs the current Node line.
+      fail-fast: false
       matrix:
         node: [22, 24]
         os: [ubuntu-latest, windows-latest, macos-latest]
+        exclude:
+          - os: macos-latest
+            node: 22
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
