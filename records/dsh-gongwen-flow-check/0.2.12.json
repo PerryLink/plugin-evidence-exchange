@@ -1,0 +1,64 @@
+{
+  "schema_version": "0.1",
+  "kind": "plugin_evidence",
+  "id": "pex:dsh-gongwen-flow-check@0.2.12",
+  "subject": {
+    "name": "dsh-gongwen-flow-check",
+    "version": "0.2.12"
+  },
+  "source": {
+    "registry": "npm",
+    "tarball_url": "https://registry.npmjs.org/dsh-gongwen-flow-check/-/dsh-gongwen-flow-check-0.2.12.tgz",
+    "integrity": "sha512-Pm3wlccf4iOeJTh9w5iNix7Chg+i7/5Hi52QjDiykMzURr+I85WuQwbHwk1qA4rfDPl6yrYjuvjYYLLhqDU8rg==",
+    "published_at": "2026-11-10T02:36:36.853Z",
+    "repo_url": "https://github.com/PerryLink/dsh-gongwen-flow-check"
+  },
+  "license": {
+    "spdx": "Apache-2.0",
+    "source": "registry"
+  },
+  "maintainers": [
+    {
+      "name": "perrylink",
+      "url": "https://www.npmjs.com/~perrylink"
+    }
+  ],
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": ">=0.2.1-0 <0.3.0"
+  },
+  "links": [
+    {
+      "type": "registry",
+      "url": "https://www.npmjs.com/package/dsh-gongwen-flow-check",
+      "retrieved_at": "2026-12-17T00:00:00Z"
+    }
+  ],
+  "refs": [
+    {
+      "project": "dsh-advisory-feed",
+      "type": "advisory-feed",
+      "id": "advisories.json@2026-12-17",
+      "url": "https://github.com/PerryLink/dsh-advisory-feed/blob/a586914be9837e99b77ddac4ec5c2d9afd07db5b/advisories.json",
+      "sha256": "d8f5f8d1d017589d5b9c1db2f07633264af3dcc5142d31a04b491f0bc82a2f25",
+      "checked_at": "2026-12-17T00:00:00Z"
+    },
+    {
+      "project": "dsh-hcb",
+      "type": "hcb-row",
+      "id": "dsh-gongwen-flow-check@0.2.12",
+      "url": "https://github.com/PerryLink/dsh-hcb/blob/13615322be4f779406208adf6f6e917a780d6e3d/data/matrix.json",
+      "sha256": "75ed12d679f3ff57fb315ffe7cb062935212b1f75f69d6ba4a33f0f1955ac005",
+      "checked_at": "2026-12-17T00:00:00Z"
+    }
+  ],
+  "yank": {
+    "status": "active",
+    "source": "npm"
+  },
+  "review": {
+    "status": "unreviewed"
+  },
+  "collected_at": "2026-12-17T00:00:00Z",
+  "record_hash": "sha256:2b96c9b5793a50c5c30259396cc5f4490b94c83272988ae96b884d7929f6b38e"
+}

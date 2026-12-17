@@ -1,0 +1,66 @@
+{
+  "schema_version": "0.1",
+  "kind": "plugin_evidence",
+  "id": "pex:dsh-mcp-panel@0.6.31",
+  "subject": {
+    "name": "dsh-mcp-panel",
+    "version": "0.6.31"
+  },
+  "source": {
+    "registry": "npm",
+    "tarball_url": "https://registry.npmjs.org/dsh-mcp-panel/-/dsh-mcp-panel-0.6.31.tgz",
+    "integrity": "sha512-f3VlFNePwUqEaqBhIQjoeXLosT7ISDhOCgBCl7tre/MB6k8LUXGnyxW9xXPOi/BLXKxZsKaz+n1iYy7pVQ6QsQ==",
+    "published_at": "2026-11-05T05:55:33.834Z",
+    "repo_url": "https://github.com/PerryLink/dsh-mcp-panel",
+    "commit": "82a25a14abeccb4832c6d8cee752a1fbe1e7ab1a",
+    "commit_source": "npm_gitHead"
+  },
+  "license": {
+    "spdx": "Apache-2.0",
+    "source": "registry"
+  },
+  "maintainers": [
+    {
+      "name": "perrylink",
+      "url": "https://www.npmjs.com/~perrylink"
+    }
+  ],
+  "engines": {
+    "node": "^22.19.0 || >=24.9.0",
+    "dsh": ">=0.1.2-rc.1 <0.2.0 || >=0.1.5-alpha.1 <0.2.0 || >=0.1.6-0 <0.2.0 || >=0.1.7-0 <0.2.0 || >=0.2.0-0 <0.3.0 || >=0.2.1-0 <0.3.0 || >=0.2.2-0 <0.3.0"
+  },
+  "links": [
+    {
+      "type": "registry",
+      "url": "https://www.npmjs.com/package/dsh-mcp-panel",
+      "retrieved_at": "2026-12-17T00:00:00Z"
+    }
+  ],
+  "refs": [
+    {
+      "project": "dsh-advisory-feed",
+      "type": "advisory-feed",
+      "id": "advisories.json@2026-12-17",
+      "url": "https://github.com/PerryLink/dsh-advisory-feed/blob/a586914be9837e99b77ddac4ec5c2d9afd07db5b/advisories.json",
+      "sha256": "d8f5f8d1d017589d5b9c1db2f07633264af3dcc5142d31a04b491f0bc82a2f25",
+      "checked_at": "2026-12-17T00:00:00Z"
+    },
+    {
+      "project": "dsh-hcb",
+      "type": "hcb-row",
+      "id": "dsh-mcp-panel@0.6.31",
+      "url": "https://github.com/PerryLink/dsh-hcb/blob/13615322be4f779406208adf6f6e917a780d6e3d/data/matrix.json",
+      "sha256": "75ed12d679f3ff57fb315ffe7cb062935212b1f75f69d6ba4a33f0f1955ac005",
+      "checked_at": "2026-12-17T00:00:00Z"
+    }
+  ],
+  "yank": {
+    "status": "active",
+    "source": "npm"
+  },
+  "review": {
+    "status": "unreviewed"
+  },
+  "collected_at": "2026-12-17T00:00:00Z",
+  "record_hash": "sha256:0e1267a78af76786a6e3456cffb6cf0cec9975d7705ddfca9a6b044d1352dcc5"
+}

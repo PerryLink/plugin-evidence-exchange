@@ -1,0 +1,66 @@
+{
+  "schema_version": "0.1",
+  "kind": "plugin_evidence",
+  "id": "pex:dsh-library@0.3.0",
+  "subject": {
+    "name": "dsh-library",
+    "version": "0.3.0"
+  },
+  "source": {
+    "registry": "npm",
+    "tarball_url": "https://registry.npmjs.org/dsh-library/-/dsh-library-0.3.0.tgz",
+    "integrity": "sha512-eeKJaLVtiHhHejX73ScWcaiqttvg9quDhlcn8A2NmT74VPBX78AaOj0HGwFNUK5/+4pBiM189zTpPOwey5XVyw==",
+    "published_at": "2026-11-10T12:40:35.224Z",
+    "repo_url": "https://github.com/PerryLink/dsh-library",
+    "commit": "40912bf3c4bddd82dd6ca4aa2cba474521c016b7",
+    "commit_source": "npm_gitHead"
+  },
+  "license": {
+    "spdx": "Apache-2.0",
+    "source": "registry"
+  },
+  "maintainers": [
+    {
+      "name": "perrylink",
+      "url": "https://www.npmjs.com/~perrylink"
+    }
+  ],
+  "engines": {
+    "node": "^22.19.0 || >=24.9.0",
+    "dsh": ">=0.2.1-0 <0.3.0 || >=0.2.2-0 <0.3.0"
+  },
+  "links": [
+    {
+      "type": "registry",
+      "url": "https://www.npmjs.com/package/dsh-library",
+      "retrieved_at": "2026-12-17T00:00:00Z"
+    }
+  ],
+  "refs": [
+    {
+      "project": "dsh-advisory-feed",
+      "type": "advisory-feed",
+      "id": "advisories.json@2026-12-17",
+      "url": "https://github.com/PerryLink/dsh-advisory-feed/blob/a586914be9837e99b77ddac4ec5c2d9afd07db5b/advisories.json",
+      "sha256": "d8f5f8d1d017589d5b9c1db2f07633264af3dcc5142d31a04b491f0bc82a2f25",
+      "checked_at": "2026-12-17T00:00:00Z"
+    },
+    {
+      "project": "dsh-hcb",
+      "type": "hcb-row",
+      "id": "dsh-library@0.3.0",
+      "url": "https://github.com/PerryLink/dsh-hcb/blob/13615322be4f779406208adf6f6e917a780d6e3d/data/matrix.json",
+      "sha256": "75ed12d679f3ff57fb315ffe7cb062935212b1f75f69d6ba4a33f0f1955ac005",
+      "checked_at": "2026-12-17T00:00:00Z"
+    }
+  ],
+  "yank": {
+    "status": "active",
+    "source": "npm"
+  },
+  "review": {
+    "status": "unreviewed"
+  },
+  "collected_at": "2026-12-17T00:00:00Z",
+  "record_hash": "sha256:321a94983e299f8996d6428db8c9471212f638b0e1d62ed85414dc9fbc76f178"
+}

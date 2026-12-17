@@ -1,0 +1,62 @@
+{
+  "schema_version": "0.1",
+  "kind": "plugin_evidence",
+  "id": "pex:dsh-plugin-gate@1.3.2",
+  "subject": {
+    "name": "dsh-plugin-gate",
+    "version": "1.3.2"
+  },
+  "source": {
+    "registry": "npm",
+    "tarball_url": "https://registry.npmjs.org/dsh-plugin-gate/-/dsh-plugin-gate-1.3.2.tgz",
+    "integrity": "sha512-/sP49Au9RmLwNtHwi1o6qaIOjheZP9PCGsqpHs5hvzP1jpDpcopQqWEJX3NTIt0QkPml9Cxw6KS7SbqK1sgNSQ==",
+    "published_at": "2026-09-11T02:48:02.781Z",
+    "repo_url": "https://github.com/863683348/dsh-plugin-gate",
+    "commit": "5f7a3f9026178d5a8e74a6fa2877625f43368311",
+    "commit_source": "npm_gitHead"
+  },
+  "license": {
+    "spdx": "MIT",
+    "source": "registry"
+  },
+  "maintainers": [
+    {
+      "name": "xiaoxiao2026",
+      "url": "https://www.npmjs.com/~xiaoxiao2026"
+    }
+  ],
+  "links": [
+    {
+      "type": "registry",
+      "url": "https://www.npmjs.com/package/dsh-plugin-gate",
+      "retrieved_at": "2026-12-17T00:00:00Z"
+    }
+  ],
+  "refs": [
+    {
+      "project": "dsh-advisory-feed",
+      "type": "advisory-feed",
+      "id": "advisories.json@2026-12-17",
+      "url": "https://github.com/PerryLink/dsh-advisory-feed/blob/a586914be9837e99b77ddac4ec5c2d9afd07db5b/advisories.json",
+      "sha256": "d8f5f8d1d017589d5b9c1db2f07633264af3dcc5142d31a04b491f0bc82a2f25",
+      "checked_at": "2026-12-17T00:00:00Z"
+    },
+    {
+      "project": "dsh-hcb",
+      "type": "hcb-row",
+      "id": "dsh-plugin-gate@1.3.2",
+      "url": "https://github.com/PerryLink/dsh-hcb/blob/13615322be4f779406208adf6f6e917a780d6e3d/data/matrix.json",
+      "sha256": "75ed12d679f3ff57fb315ffe7cb062935212b1f75f69d6ba4a33f0f1955ac005",
+      "checked_at": "2026-12-17T00:00:00Z"
+    }
+  ],
+  "yank": {
+    "status": "active",
+    "source": "npm"
+  },
+  "review": {
+    "status": "unreviewed"
+  },
+  "collected_at": "2026-12-17T00:00:00Z",
+  "record_hash": "sha256:f9da65bc23c8864599fba8d48bf09012237026565fdb1582a68b55effbfd9a32"
+}

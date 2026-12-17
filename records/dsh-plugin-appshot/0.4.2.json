@@ -1,0 +1,62 @@
+{
+  "schema_version": "0.1",
+  "kind": "plugin_evidence",
+  "id": "pex:dsh-plugin-appshot@0.4.2",
+  "subject": {
+    "name": "dsh-plugin-appshot",
+    "version": "0.4.2"
+  },
+  "source": {
+    "registry": "npm",
+    "tarball_url": "https://registry.npmjs.org/dsh-plugin-appshot/-/dsh-plugin-appshot-0.4.2.tgz",
+    "integrity": "sha512-hsNplib/eHS8YoeVidzeOoSWhUFrEdzUPBJcROLjQp8hMhMr6leZKcI0JhbNvoMSqb+t5zN/Jin++LgROO314g==",
+    "published_at": "2026-09-28T06:30:38.229Z",
+    "repo_url": "https://github.com/TaurusWood/dsh-plugin-appshot",
+    "commit": "e5f34ae2585f0e26d059715bd567c93dfd846c25",
+    "commit_source": "npm_gitHead"
+  },
+  "license": {
+    "spdx": "MIT",
+    "source": "registry"
+  },
+  "maintainers": [
+    {
+      "name": "taurus_wood",
+      "url": "https://www.npmjs.com/~taurus_wood"
+    }
+  ],
+  "links": [
+    {
+      "type": "registry",
+      "url": "https://www.npmjs.com/package/dsh-plugin-appshot",
+      "retrieved_at": "2026-12-17T00:00:00Z"
+    }
+  ],
+  "refs": [
+    {
+      "project": "dsh-advisory-feed",
+      "type": "advisory-feed",
+      "id": "advisories.json@2026-12-17",
+      "url": "https://github.com/PerryLink/dsh-advisory-feed/blob/a586914be9837e99b77ddac4ec5c2d9afd07db5b/advisories.json",
+      "sha256": "d8f5f8d1d017589d5b9c1db2f07633264af3dcc5142d31a04b491f0bc82a2f25",
+      "checked_at": "2026-12-17T00:00:00Z"
+    },
+    {
+      "project": "dsh-hcb",
+      "type": "hcb-row",
+      "id": "dsh-plugin-appshot@0.4.2",
+      "url": "https://github.com/PerryLink/dsh-hcb/blob/13615322be4f779406208adf6f6e917a780d6e3d/data/matrix.json",
+      "sha256": "75ed12d679f3ff57fb315ffe7cb062935212b1f75f69d6ba4a33f0f1955ac005",
+      "checked_at": "2026-12-17T00:00:00Z"
+    }
+  ],
+  "yank": {
+    "status": "active",
+    "source": "npm"
+  },
+  "review": {
+    "status": "unreviewed"
+  },
+  "collected_at": "2026-12-17T00:00:00Z",
+  "record_hash": "sha256:ff595ffc04e38114a1fc2e201acc10992e054f0cec8ba4706932ee3f95dbd534"
+}

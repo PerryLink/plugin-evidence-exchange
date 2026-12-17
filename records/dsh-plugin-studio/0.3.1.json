@@ -1,0 +1,59 @@
+{
+  "schema_version": "0.1",
+  "kind": "plugin_evidence",
+  "id": "pex:dsh-plugin-studio@0.3.1",
+  "subject": {
+    "name": "dsh-plugin-studio",
+    "version": "0.3.1"
+  },
+  "source": {
+    "registry": "npm",
+    "tarball_url": "https://registry.npmjs.org/dsh-plugin-studio/-/dsh-plugin-studio-0.3.1.tgz",
+    "integrity": "sha512-oQo6SUlFKlqaSZ1LhFWF08bSThMfAuUVTE8LNdXxV8LsAAo2xxdNPMJO5dKh4Uap0HBqCPJiW7kvYn/hNAhJnQ==",
+    "published_at": "2026-08-18T16:33:48.163Z"
+  },
+  "license": {
+    "spdx": "MIT",
+    "source": "registry"
+  },
+  "maintainers": [
+    {
+      "name": "fazhu",
+      "url": "https://www.npmjs.com/~fazhu"
+    }
+  ],
+  "links": [
+    {
+      "type": "registry",
+      "url": "https://www.npmjs.com/package/dsh-plugin-studio",
+      "retrieved_at": "2026-12-17T00:00:00Z"
+    }
+  ],
+  "refs": [
+    {
+      "project": "dsh-advisory-feed",
+      "type": "advisory-feed",
+      "id": "advisories.json@2026-12-17",
+      "url": "https://github.com/PerryLink/dsh-advisory-feed/blob/a586914be9837e99b77ddac4ec5c2d9afd07db5b/advisories.json",
+      "sha256": "d8f5f8d1d017589d5b9c1db2f07633264af3dcc5142d31a04b491f0bc82a2f25",
+      "checked_at": "2026-12-17T00:00:00Z"
+    },
+    {
+      "project": "dsh-hcb",
+      "type": "hcb-row",
+      "id": "dsh-plugin-studio@0.3.1",
+      "url": "https://github.com/PerryLink/dsh-hcb/blob/13615322be4f779406208adf6f6e917a780d6e3d/data/matrix.json",
+      "sha256": "75ed12d679f3ff57fb315ffe7cb062935212b1f75f69d6ba4a33f0f1955ac005",
+      "checked_at": "2026-12-17T00:00:00Z"
+    }
+  ],
+  "yank": {
+    "status": "active",
+    "source": "npm"
+  },
+  "review": {
+    "status": "unreviewed"
+  },
+  "collected_at": "2026-12-17T00:00:00Z",
+  "record_hash": "sha256:f9ce8f4ead53d7fa71cb6a81b37895a77da2ebc9bcf339a43fe0b917f2d45c17"
+}

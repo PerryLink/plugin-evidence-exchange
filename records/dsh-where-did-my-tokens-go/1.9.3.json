@@ -1,0 +1,62 @@
+{
+  "schema_version": "0.1",
+  "kind": "plugin_evidence",
+  "id": "pex:dsh-where-did-my-tokens-go@1.9.3",
+  "subject": {
+    "name": "dsh-where-did-my-tokens-go",
+    "version": "1.9.3"
+  },
+  "source": {
+    "registry": "npm",
+    "tarball_url": "https://registry.npmjs.org/dsh-where-did-my-tokens-go/-/dsh-where-did-my-tokens-go-1.9.3.tgz",
+    "integrity": "sha512-Zn9UaKIinkDE2xFrExOT3A/naapnKpZk21ryTbRBnhHrOAc8uZraTHBdY1mr2NpOCeor5+jadlaOzcmWm8wDOw==",
+    "published_at": "2026-10-29T11:29:34.974Z",
+    "repo_url": "https://github.com/RevxZxCx/dsh-where-did-my-tokens-go",
+    "commit": "38e5137530c56c3128eb43c34521f4a1db1ca638",
+    "commit_source": "npm_gitHead"
+  },
+  "license": {
+    "spdx": "MIT",
+    "source": "registry"
+  },
+  "maintainers": [
+    {
+      "name": "revxzxcx",
+      "url": "https://www.npmjs.com/~revxzxcx"
+    }
+  ],
+  "links": [
+    {
+      "type": "registry",
+      "url": "https://www.npmjs.com/package/dsh-where-did-my-tokens-go",
+      "retrieved_at": "2026-12-17T00:00:00Z"
+    }
+  ],
+  "refs": [
+    {
+      "project": "dsh-advisory-feed",
+      "type": "advisory-feed",
+      "id": "advisories.json@2026-12-17",
+      "url": "https://github.com/PerryLink/dsh-advisory-feed/blob/a586914be9837e99b77ddac4ec5c2d9afd07db5b/advisories.json",
+      "sha256": "d8f5f8d1d017589d5b9c1db2f07633264af3dcc5142d31a04b491f0bc82a2f25",
+      "checked_at": "2026-12-17T00:00:00Z"
+    },
+    {
+      "project": "dsh-hcb",
+      "type": "hcb-row",
+      "id": "dsh-where-did-my-tokens-go@1.9.3",
+      "url": "https://github.com/PerryLink/dsh-hcb/blob/13615322be4f779406208adf6f6e917a780d6e3d/data/matrix.json",
+      "sha256": "75ed12d679f3ff57fb315ffe7cb062935212b1f75f69d6ba4a33f0f1955ac005",
+      "checked_at": "2026-12-17T00:00:00Z"
+    }
+  ],
+  "yank": {
+    "status": "active",
+    "source": "npm"
+  },
+  "review": {
+    "status": "unreviewed"
+  },
+  "collected_at": "2026-12-17T00:00:00Z",
+  "record_hash": "sha256:d908e2509018b5dde83d2b446f84187dd72bb5b09ae8289a77b2fb07bea9ecfc"
+}

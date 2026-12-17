@@ -7,7 +7,7 @@ DeepSeek 与 DeepSeek Harness 是其各自权利人的商标。本项目与 Harn
 
 ## 状态
 
-**v0.1.0 — schema、CLI 与 20 条样本 feed。** 这是一个预览版。不是目录、不是排行榜、不是安全分。样本是 20 个由 PerryLink 维护的公开 npm 包；150 条目标与外部采用在后续版本。
+**v0.1.0 — schema、CLI 与 163 条 feed（2026-12-17 刷新）。** 这是一个预览版。不是目录、不是排行榜、不是安全分。feed 覆盖 163 条精确 `name@version`：143 条来自 HCB 声明兼容矩阵，20 条为 PerryLink 固定样本版本。150 条数量目标已达成；外部采用与纠错 PR 流程仍待后续。
 
 ## 问题
 
@@ -50,19 +50,29 @@ plugin-evidence-exchange build --records records --out feeds/v0.1
 
 `diff` 会先校验两侧记录，再比较除 `record_hash` 外的全部规范字段（maintainers、license.source、links、published_at、yank、review、sboms 及未知扩展字段）。
 
+## 采集来源（2026-12-17）
+
+feed 可从固定版本的公开来源复现：
+
+- **npm registry**：20 个固定 PerryLink 样本版本 + 143 个 HCB 行的 `name@version`。
+- **HCB**：`PerryLink/dsh-hcb` 的 `data/matrix.json`（143 行声明兼容矩阵，`latestHost: 0.2.2-rc.3`），固定 commit `13615322be4f779406208adf6f6e917a780d6e3d`；文件 SHA-256 `75ed12d679f3ff57fb315ffe7cb062935212b1f75f69d6ba4a33f0f1955ac005`。
+- **advisory feed**：`PerryLink/dsh-advisory-feed` 的 `advisories.json`，固定 commit `a586914be9837e99b77ddac4ec5c2d9afd07db5b`（snapshot `2026-12-17`，36 条，0 条插件专属 CVE）；文件 SHA-256 `d8f5f8d1d017589d5b9c1db2f07633264af3dcc5142d31a04b491f0bc82a2f25`。
+
+运行 `node collectors/collect-perrylink.mjs` 可重建 records/feed；`PEX_HCB_MATRIX` / `PEX_ADVISORY_FEED` 可指向上述文件的本地副本，`COLLECTED_AT` 用于固定快照时间。HCB 的 runtime-tested 数据（含 0.3.0-rc.3 复跑）尚未并入公开声明矩阵，因此本快照引用的是 HCB **声明行**，不是 runtime 行。
+
 ## 记录与覆盖度
 
-schema 见 [`schema/evidence-0.1.schema.json`](schema/evidence-0.1.schema.json)。核心字段：`subject`、`source`、`license`、`maintainers`、`engines`、`yank`、`review`、`record_hash`。
+schema 见 [`schema/evidence-0.1.schema.json`](schema/evidence-0.1.schema.json)。核心字段：`subject`、`source`、`license`、`maintainers`、`engines`、`refs`、`yank`、`review`、`record_hash`。`refs` 是外部证据引用（`project`、`type`、`id`、`url`、`sha256`、`checked_at`）；本快照每条记录有一条 advisory-feed 引用，143 条 HCB 行目标另有一条 `hcb-row` 引用。
+
+feed 共 163 条（2026-12-17），全部 `review.status: unreviewed`。advisory-feed 引用只表示检查了该快照，**不表示**该包存在 advisory。缺失字段表示未采集/未知，不等于安全；没有 `engines.dsh` 表示包未声明，不等于兼容。
 
 `verify` 输出 8 个布尔覆盖项：license、maintainers、engines.dsh、integrity、repo+commit、SBOM、provenance、scan/audit。**它们只是字段覆盖度，不是安全/质量分。**
 
-缺失字段表示未采集/未知，不等于安全；没有 `engines.dsh` 表示包未声明，不等于兼容。
-
 ## 与其他项目的关系
 
-- **Host Compatibility Baseline**（`dsh-hcb`/`dsh-standards`）——兼容证据，通过 `refs` 引用。
+- **Host Compatibility Baseline**（`dsh-hcb`/`dsh-standards`）——声明兼容证据，通过 `refs` 引用；本快照固定 HCB 143 行矩阵的 commit `13615322be4f779406208adf6f6e917a780d6e3d`。runtime-tested HCB 行在并入公开矩阵前不被引用。
 - **Harness Safety Bench / Harness Reliability Bench**——harness 级基准，仅作环境上下文，不转成插件结论。
-- **Plugin Advisory Database**（规划）——advisory 的 source of truth；本项目管理 `advisories`/`advisory_feed` 引用，不判受影响版本。
+- **Plugin Advisory Database**——已于 2026-12-17 合并入 `dsh-advisory-feed`；本快照通过 `refs` 引用 advisory feed（schema 也仍提供 `advisory_feed` 字段），不判受影响版本。
 - **testatum / dsh-policy-ledger**——SBOM/安装审计引用来源，不重造。
 
 ## 限制

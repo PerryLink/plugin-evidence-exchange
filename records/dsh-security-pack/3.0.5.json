@@ -33,7 +33,17 @@
     {
       "type": "registry",
       "url": "https://www.npmjs.com/package/dsh-security-pack",
-      "retrieved_at": "2026-12-14T00:00:00Z"
+      "retrieved_at": "2026-12-17T00:00:00Z"
+    }
+  ],
+  "refs": [
+    {
+      "project": "dsh-advisory-feed",
+      "type": "advisory-feed",
+      "id": "advisories.json@2026-12-17",
+      "url": "https://github.com/PerryLink/dsh-advisory-feed/blob/a586914be9837e99b77ddac4ec5c2d9afd07db5b/advisories.json",
+      "sha256": "d8f5f8d1d017589d5b9c1db2f07633264af3dcc5142d31a04b491f0bc82a2f25",
+      "checked_at": "2026-12-17T00:00:00Z"
     }
   ],
   "yank": {
@@ -43,6 +53,6 @@
   "review": {
     "status": "unreviewed"
   },
-  "collected_at": "2026-12-14T00:00:00Z",
-  "record_hash": "sha256:1aea9126c0c29c3a392481385d44a593443a261df8fe0d0dc2199fa2a8619c14"
+  "collected_at": "2026-12-17T00:00:00Z",
+  "record_hash": "sha256:641a23e3a39556274e050d1d6dbee59796a3379a3180c2ffb4d8d4fcf1e75b1b"
 }

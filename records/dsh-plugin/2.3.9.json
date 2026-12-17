@@ -1,0 +1,65 @@
+{
+  "schema_version": "0.1",
+  "kind": "plugin_evidence",
+  "id": "pex:dsh-plugin@2.3.9",
+  "subject": {
+    "name": "dsh-plugin",
+    "version": "2.3.9"
+  },
+  "source": {
+    "registry": "npm",
+    "tarball_url": "https://registry.npmjs.org/dsh-plugin/-/dsh-plugin-2.3.9.tgz",
+    "integrity": "sha512-cwLhsPdbBlEZvJDCP63Pscjo1yjv/iRbSqrtiUBTDBWrlg/WODtImkcOUyyfVVGFeitH5wt1hm0VBdX+/aIwMw==",
+    "published_at": "2026-11-11T07:12:24.924Z",
+    "repo_url": "https://github.com/dshplugin/dsh-plugin-hub",
+    "commit": "3a58135523b36adcac8c8d8cae6cbc37950a95f4",
+    "commit_source": "npm_gitHead"
+  },
+  "license": {
+    "spdx": "MIT",
+    "source": "registry"
+  },
+  "maintainers": [
+    {
+      "name": "dshplugin",
+      "url": "https://www.npmjs.com/~dshplugin"
+    }
+  ],
+  "engines": {
+    "node": ">=22.6"
+  },
+  "links": [
+    {
+      "type": "registry",
+      "url": "https://www.npmjs.com/package/dsh-plugin",
+      "retrieved_at": "2026-12-17T00:00:00Z"
+    }
+  ],
+  "refs": [
+    {
+      "project": "dsh-advisory-feed",
+      "type": "advisory-feed",
+      "id": "advisories.json@2026-12-17",
+      "url": "https://github.com/PerryLink/dsh-advisory-feed/blob/a586914be9837e99b77ddac4ec5c2d9afd07db5b/advisories.json",
+      "sha256": "d8f5f8d1d017589d5b9c1db2f07633264af3dcc5142d31a04b491f0bc82a2f25",
+      "checked_at": "2026-12-17T00:00:00Z"
+    },
+    {
+      "project": "dsh-hcb",
+      "type": "hcb-row",
+      "id": "dsh-plugin@2.3.9",
+      "url": "https://github.com/PerryLink/dsh-hcb/blob/13615322be4f779406208adf6f6e917a780d6e3d/data/matrix.json",
+      "sha256": "75ed12d679f3ff57fb315ffe7cb062935212b1f75f69d6ba4a33f0f1955ac005",
+      "checked_at": "2026-12-17T00:00:00Z"
+    }
+  ],
+  "yank": {
+    "status": "active",
+    "source": "npm"
+  },
+  "review": {
+    "status": "unreviewed"
+  },
+  "collected_at": "2026-12-17T00:00:00Z",
+  "record_hash": "sha256:7e9a39c20ea3d2035ee94d9771c1a351b33b6151a4a1491a4572f67d9f23f2c1"
+}

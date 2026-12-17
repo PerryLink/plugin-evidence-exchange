@@ -1,0 +1,62 @@
+{
+  "schema_version": "0.1",
+  "kind": "plugin_evidence",
+  "id": "pex:dsh-plugin-shop-catalog@2026.1113.0",
+  "subject": {
+    "name": "dsh-plugin-shop-catalog",
+    "version": "2026.1113.0"
+  },
+  "source": {
+    "registry": "npm",
+    "tarball_url": "https://registry.npmjs.org/dsh-plugin-shop-catalog/-/dsh-plugin-shop-catalog-2026.1113.0.tgz",
+    "integrity": "sha512-d+Bd9SqFKoMUQhHQo07Ek3Yskh9ra3F1KH+TSQVcvgiLdnfGY3f2/dJQ7VghGNlVtCZxTUV6VJvlhkKZIVjYdg==",
+    "published_at": "2026-11-13T05:34:36.118Z",
+    "repo_url": "https://github.com/LivXue/dsh-plugin-shop",
+    "commit": "0fbde89dbe59ad53d37779f3bddd7ef4ed85766b",
+    "commit_source": "npm_gitHead"
+  },
+  "license": {
+    "spdx": "MIT",
+    "source": "registry"
+  },
+  "maintainers": [
+    {
+      "name": "livxue99",
+      "url": "https://www.npmjs.com/~livxue99"
+    }
+  ],
+  "links": [
+    {
+      "type": "registry",
+      "url": "https://www.npmjs.com/package/dsh-plugin-shop-catalog",
+      "retrieved_at": "2026-12-17T00:00:00Z"
+    }
+  ],
+  "refs": [
+    {
+      "project": "dsh-advisory-feed",
+      "type": "advisory-feed",
+      "id": "advisories.json@2026-12-17",
+      "url": "https://github.com/PerryLink/dsh-advisory-feed/blob/a586914be9837e99b77ddac4ec5c2d9afd07db5b/advisories.json",
+      "sha256": "d8f5f8d1d017589d5b9c1db2f07633264af3dcc5142d31a04b491f0bc82a2f25",
+      "checked_at": "2026-12-17T00:00:00Z"
+    },
+    {
+      "project": "dsh-hcb",
+      "type": "hcb-row",
+      "id": "dsh-plugin-shop-catalog@2026.1113.0",
+      "url": "https://github.com/PerryLink/dsh-hcb/blob/13615322be4f779406208adf6f6e917a780d6e3d/data/matrix.json",
+      "sha256": "75ed12d679f3ff57fb315ffe7cb062935212b1f75f69d6ba4a33f0f1955ac005",
+      "checked_at": "2026-12-17T00:00:00Z"
+    }
+  ],
+  "yank": {
+    "status": "active",
+    "source": "npm"
+  },
+  "review": {
+    "status": "unreviewed"
+  },
+  "collected_at": "2026-12-17T00:00:00Z",
+  "record_hash": "sha256:c070252411c05023faa30f4e5706de2c1504bb78c9fbb9058ba7386ab47c56b7"
+}

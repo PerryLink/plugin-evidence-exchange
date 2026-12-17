@@ -13,8 +13,8 @@ import { sha256Hex } from '../src/canonical.mjs'
 
 const feed = readRecordsFile(new URL('../feeds/v0.1/evidence.jsonl', import.meta.url))
 
-test('sample feed has 20 valid records', () => {
-  assert.equal(feed.length, 20)
+test('feed has 163 valid records', () => {
+  assert.equal(feed.length, 163)
   assert.deepEqual(validateRecords(feed), [])
 })
 
@@ -143,8 +143,8 @@ test('verify --online refuses non-registry URLs before fetching', async () => {
 
 test('summary counts licenses', () => {
   const s = summarize(feed)
-  assert.equal(s.count, 20)
-  assert.equal(s.licenses['Apache-2.0'] + s.licenses.MIT, 20)
+  assert.equal(s.count, 163)
+  assert.equal(s.licenses['Apache-2.0'] + s.licenses.MIT, 163)
 })
 
 test('buildFeed is byte-stable for the same records', () => {

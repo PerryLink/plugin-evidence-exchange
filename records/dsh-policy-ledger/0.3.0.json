@@ -1,0 +1,66 @@
+{
+  "schema_version": "0.1",
+  "kind": "plugin_evidence",
+  "id": "pex:dsh-policy-ledger@0.3.0",
+  "subject": {
+    "name": "dsh-policy-ledger",
+    "version": "0.3.0"
+  },
+  "source": {
+    "registry": "npm",
+    "tarball_url": "https://registry.npmjs.org/dsh-policy-ledger/-/dsh-policy-ledger-0.3.0.tgz",
+    "integrity": "sha512-mnPvhb2b6Utrq2ihQf/B6MvFtqSMB2ZNwhNvqDnfp+TxHtqopeou13aGwcDzYfWs8u5BAxAGNs8VBkwRnYjR9Q==",
+    "published_at": "2026-11-13T12:23:21.342Z",
+    "repo_url": "https://github.com/PerryLink/dsh-policy-ledger",
+    "commit": "ec1f4ed6aef5eb55bbc3b3bbcf3baf0a26b4c7b2",
+    "commit_source": "npm_gitHead"
+  },
+  "license": {
+    "spdx": "Apache-2.0",
+    "source": "registry"
+  },
+  "maintainers": [
+    {
+      "name": "perrylink",
+      "url": "https://www.npmjs.com/~perrylink"
+    }
+  ],
+  "engines": {
+    "node": ">=24.9.0 <25",
+    "dsh": ">=0.2.1-rc.3 <0.4.0"
+  },
+  "links": [
+    {
+      "type": "registry",
+      "url": "https://www.npmjs.com/package/dsh-policy-ledger",
+      "retrieved_at": "2026-12-17T00:00:00Z"
+    }
+  ],
+  "refs": [
+    {
+      "project": "dsh-advisory-feed",
+      "type": "advisory-feed",
+      "id": "advisories.json@2026-12-17",
+      "url": "https://github.com/PerryLink/dsh-advisory-feed/blob/a586914be9837e99b77ddac4ec5c2d9afd07db5b/advisories.json",
+      "sha256": "d8f5f8d1d017589d5b9c1db2f07633264af3dcc5142d31a04b491f0bc82a2f25",
+      "checked_at": "2026-12-17T00:00:00Z"
+    },
+    {
+      "project": "dsh-hcb",
+      "type": "hcb-row",
+      "id": "dsh-policy-ledger@0.3.0",
+      "url": "https://github.com/PerryLink/dsh-hcb/blob/13615322be4f779406208adf6f6e917a780d6e3d/data/matrix.json",
+      "sha256": "75ed12d679f3ff57fb315ffe7cb062935212b1f75f69d6ba4a33f0f1955ac005",
+      "checked_at": "2026-12-17T00:00:00Z"
+    }
+  ],
+  "yank": {
+    "status": "active",
+    "source": "npm"
+  },
+  "review": {
+    "status": "unreviewed"
+  },
+  "collected_at": "2026-12-17T00:00:00Z",
+  "record_hash": "sha256:08fd3147440cd82a43b8a999deae55666189e9c1f8d84216ca1f9bcdb806893f"
+}
