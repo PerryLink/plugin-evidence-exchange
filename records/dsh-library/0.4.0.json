@@ -33,7 +33,7 @@
     {
       "type": "registry",
       "url": "https://www.npmjs.com/package/dsh-library",
-      "retrieved_at": "2026-12-17T00:00:00Z"
+      "retrieved_at": "2026-12-18T00:00:00Z"
     }
   ],
   "refs": [
@@ -43,7 +43,7 @@
       "id": "advisories.json@2026-12-17",
       "url": "https://github.com/PerryLink/dsh-advisory-feed/blob/a586914be9837e99b77ddac4ec5c2d9afd07db5b/advisories.json",
       "sha256": "d8f5f8d1d017589d5b9c1db2f07633264af3dcc5142d31a04b491f0bc82a2f25",
-      "checked_at": "2026-12-17T00:00:00Z"
+      "checked_at": "2026-12-18T00:00:00Z"
     }
   ],
   "yank": {
@@ -53,6 +53,6 @@
   "review": {
     "status": "unreviewed"
   },
-  "collected_at": "2026-12-17T00:00:00Z",
-  "record_hash": "sha256:a44402844fe8633f8965d3683389a35e1e9473647f0b2996455a741c9474a2f2"
+  "collected_at": "2026-12-18T00:00:00Z",
+  "record_hash": "sha256:d550389e25582f1d1451f654626ec19bbdb40586275772dae9e2edc600e544f4"
 }

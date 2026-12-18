@@ -31,7 +31,7 @@
     {
       "type": "registry",
       "url": "https://www.npmjs.com/package/dsh-power-ticket-check",
-      "retrieved_at": "2026-12-17T00:00:00Z"
+      "retrieved_at": "2026-12-18T00:00:00Z"
     }
   ],
   "refs": [
@@ -41,15 +41,15 @@
       "id": "advisories.json@2026-12-17",
       "url": "https://github.com/PerryLink/dsh-advisory-feed/blob/a586914be9837e99b77ddac4ec5c2d9afd07db5b/advisories.json",
       "sha256": "d8f5f8d1d017589d5b9c1db2f07633264af3dcc5142d31a04b491f0bc82a2f25",
-      "checked_at": "2026-12-17T00:00:00Z"
+      "checked_at": "2026-12-18T00:00:00Z"
     },
     {
       "project": "dsh-hcb",
       "type": "hcb-row",
       "id": "dsh-power-ticket-check@0.2.11",
-      "url": "https://github.com/PerryLink/dsh-hcb/blob/13615322be4f779406208adf6f6e917a780d6e3d/data/matrix.json",
+      "url": "https://github.com/PerryLink/dsh-hcb/blob/09c5946440c409b06e809687fa837497fd25d091/data/matrix.json",
       "sha256": "75ed12d679f3ff57fb315ffe7cb062935212b1f75f69d6ba4a33f0f1955ac005",
-      "checked_at": "2026-12-17T00:00:00Z"
+      "checked_at": "2026-12-18T00:00:00Z"
     }
   ],
   "yank": {
@@ -59,6 +59,6 @@
   "review": {
     "status": "unreviewed"
   },
-  "collected_at": "2026-12-17T00:00:00Z",
-  "record_hash": "sha256:c4a364487ffec08b10bf31f77cac54b547463bf82e490b6149c74f5e11bb004e"
+  "collected_at": "2026-12-18T00:00:00Z",
+  "record_hash": "sha256:096c8a4cf5a62e3b2c7c6fb94ad93455209b5f8e539231c7d6571fd2a38146f5"
 }

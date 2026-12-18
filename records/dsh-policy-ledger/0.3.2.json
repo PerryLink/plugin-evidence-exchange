@@ -33,7 +33,7 @@
     {
       "type": "registry",
       "url": "https://www.npmjs.com/package/dsh-policy-ledger",
-      "retrieved_at": "2026-12-17T00:00:00Z"
+      "retrieved_at": "2026-12-18T00:00:00Z"
     }
   ],
   "refs": [
@@ -43,7 +43,7 @@
       "id": "advisories.json@2026-12-17",
       "url": "https://github.com/PerryLink/dsh-advisory-feed/blob/a586914be9837e99b77ddac4ec5c2d9afd07db5b/advisories.json",
       "sha256": "d8f5f8d1d017589d5b9c1db2f07633264af3dcc5142d31a04b491f0bc82a2f25",
-      "checked_at": "2026-12-17T00:00:00Z"
+      "checked_at": "2026-12-18T00:00:00Z"
     }
   ],
   "yank": {
@@ -53,6 +53,6 @@
   "review": {
     "status": "unreviewed"
   },
-  "collected_at": "2026-12-17T00:00:00Z",
-  "record_hash": "sha256:064568d8a4f44e8e42aa843d431d14b3fad578e20dbc2b868b0e1ce215618ec5"
+  "collected_at": "2026-12-18T00:00:00Z",
+  "record_hash": "sha256:e23636dac73b8498d8fcdaeb8bdcb76bbab9f74916bc10d2208880ab9c267115"
 }

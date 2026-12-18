@@ -4,7 +4,7 @@ import { validateRecords, coverage } from '../src/validate.mjs'
 import { verifyOnline } from '../src/online.mjs'
 import { resolve } from 'node:path'
 
-const VERSION = '0.1.0'
+const VERSION = '0.2.0'
 
 function usage() {
   console.log(`plugin-evidence-exchange ${VERSION}

@@ -33,7 +33,7 @@
     {
       "type": "registry",
       "url": "https://www.npmjs.com/package/dsh-session-sync",
-      "retrieved_at": "2026-12-17T00:00:00Z"
+      "retrieved_at": "2026-12-18T00:00:00Z"
     }
   ],
   "refs": [
@@ -43,7 +43,7 @@
       "id": "advisories.json@2026-12-17",
       "url": "https://github.com/PerryLink/dsh-advisory-feed/blob/a586914be9837e99b77ddac4ec5c2d9afd07db5b/advisories.json",
       "sha256": "d8f5f8d1d017589d5b9c1db2f07633264af3dcc5142d31a04b491f0bc82a2f25",
-      "checked_at": "2026-12-17T00:00:00Z"
+      "checked_at": "2026-12-18T00:00:00Z"
     }
   ],
   "yank": {
@@ -53,6 +53,6 @@
   "review": {
     "status": "unreviewed"
   },
-  "collected_at": "2026-12-17T00:00:00Z",
-  "record_hash": "sha256:e3e0b69b0e44be7e2d0b17b440549b5cfe078aaa62c4851f79cb8a52ad2a92b2"
+  "collected_at": "2026-12-18T00:00:00Z",
+  "record_hash": "sha256:ff5776de61fbf8c716c59099d8e18ff3b70e46a38e2fc7259d1b1c591ee630b5"
 }

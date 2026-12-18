@@ -33,7 +33,7 @@
     {
       "type": "registry",
       "url": "https://www.npmjs.com/package/dsh-mcp-panel",
-      "retrieved_at": "2026-12-17T00:00:00Z"
+      "retrieved_at": "2026-12-18T00:00:00Z"
     }
   ],
   "refs": [
@@ -43,15 +43,15 @@
       "id": "advisories.json@2026-12-17",
       "url": "https://github.com/PerryLink/dsh-advisory-feed/blob/a586914be9837e99b77ddac4ec5c2d9afd07db5b/advisories.json",
       "sha256": "d8f5f8d1d017589d5b9c1db2f07633264af3dcc5142d31a04b491f0bc82a2f25",
-      "checked_at": "2026-12-17T00:00:00Z"
+      "checked_at": "2026-12-18T00:00:00Z"
     },
     {
       "project": "dsh-hcb",
       "type": "hcb-row",
       "id": "dsh-mcp-panel@0.6.31",
-      "url": "https://github.com/PerryLink/dsh-hcb/blob/13615322be4f779406208adf6f6e917a780d6e3d/data/matrix.json",
+      "url": "https://github.com/PerryLink/dsh-hcb/blob/09c5946440c409b06e809687fa837497fd25d091/data/matrix.json",
       "sha256": "75ed12d679f3ff57fb315ffe7cb062935212b1f75f69d6ba4a33f0f1955ac005",
-      "checked_at": "2026-12-17T00:00:00Z"
+      "checked_at": "2026-12-18T00:00:00Z"
     }
   ],
   "yank": {
@@ -61,6 +61,6 @@
   "review": {
     "status": "unreviewed"
   },
-  "collected_at": "2026-12-17T00:00:00Z",
-  "record_hash": "sha256:0e1267a78af76786a6e3456cffb6cf0cec9975d7705ddfca9a6b044d1352dcc5"
+  "collected_at": "2026-12-18T00:00:00Z",
+  "record_hash": "sha256:ab1e4b02448f3534925801d6f04632881a27d8ee5d3b5d0ae4e103dfa12ee521"
 }

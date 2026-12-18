@@ -13,8 +13,8 @@ import { sha256Hex } from '../src/canonical.mjs'
 
 const feed = readRecordsFile(new URL('../feeds/v0.1/evidence.jsonl', import.meta.url))
 
-test('feed has 163 valid records', () => {
-  assert.equal(feed.length, 163)
+test('feed has 275 valid records', () => {
+  assert.equal(feed.length, 275)
   assert.deepEqual(validateRecords(feed), [])
 })
 
@@ -39,7 +39,7 @@ test('a changed id is rejected', () => {
 
 test('diff reports a license change', () => {
   const copy = structuredClone(feed)
-  copy[0].license.spdx = 'MIT'
+  copy[0].license.spdx = copy[0].license.spdx === 'MIT' ? 'Apache-2.0' : 'MIT'
   const diff = diffRecords(feed, copy)
   assert.equal(diff.changed.length, 1)
   assert.ok(diff.changed[0].fields.includes('license.spdx'))
@@ -143,8 +143,8 @@ test('verify --online refuses non-registry URLs before fetching', async () => {
 
 test('summary counts licenses', () => {
   const s = summarize(feed)
-  assert.equal(s.count, 163)
-  assert.equal(s.licenses['Apache-2.0'] + s.licenses.MIT, 163)
+  assert.equal(s.count, 275)
+  assert.equal(Object.values(s.licenses).reduce((sum, count) => sum + count, 0), 275)
 })
 
 test('buildFeed is byte-stable for the same records', () => {
@@ -164,13 +164,13 @@ test('verify-feed checks index count and records_sha256 through the CLI', () => 
   const cli = fileURLToPath(new URL('../bin/cli.mjs', import.meta.url))
   const okRun = spawnSync(process.execPath, [cli, 'verify-feed', dir], { encoding: 'utf8' })
   assert.equal(okRun.status, 0, okRun.stderr)
-  assert.match(okRun.stdout, /Feed OK: 163 record\(s\)/)
+  assert.match(okRun.stdout, /Feed OK: 275 record\(s\)/)
 
   const jsonlPath = join(dir, 'evidence.jsonl')
   const lines = readFileSync(jsonlPath, 'utf8').trim().split('\n')
-  writeFileSync(jsonlPath, lines.slice(0, 162).join('\n') + '\n')
+  writeFileSync(jsonlPath, lines.slice(0, 274).join('\n') + '\n')
   const badRun = spawnSync(process.execPath, [cli, 'verify-feed', dir], { encoding: 'utf8' })
   assert.equal(badRun.status, 1)
-  assert.match(badRun.stderr, /index\.count is 163 but evidence\.jsonl has 162/)
+  assert.match(badRun.stderr, /index\.count is 275 but evidence\.jsonl has 274/)
   assert.match(badRun.stderr, /records_sha256/)
 })

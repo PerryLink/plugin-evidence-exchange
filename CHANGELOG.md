@@ -1,29 +1,43 @@
 # Changelog
 
-## Unreleased — 2026-12-17 — 163 records with HCB and advisory-feed refs
+## 0.2.0 — 2026-12-18 — HCB runtime refs and 275 records
 
-- Collector now writes 163 exact `name@version` records: 143 rows from the HCB
-  declared-compatibility matrix (`PerryLink/dsh-hcb` `data/matrix.json` at commit
-  `13615322be4f779406208adf6f6e917a780d6e3d`, 143 rows) plus the 20 pinned PerryLink
-  sample versions.
-- Every record gains the optional schema 0.1 `refs` field:
-  - one `advisory-feed` ref to `dsh-advisory-feed` `advisories.json` at commit
-    `a586914be9837e99b77ddac4ec5c2d9afd07db5b` (snapshot `2026-12-17`, 36 entries,
-    0 plugin-specific CVEs; file SHA-256
-    `d8f5f8d1d017589d5b9c1db2f07633264af3dcc5142d31a04b491f0bc82a2f25`);
-  - one `hcb-row` ref for each of the 143 HCB row targets, bound to the exact
-    `name@version` and the pinned HCB matrix file (SHA-256
-    `75ed12d679f3ff57fb315ffe7cb062935212b1f75f69d6ba4a33f0f1955ac005`).
-  Refs carry `project`, `type`, `id`, `url`, `sha256` and `checked_at`.
-- An advisory-feed ref records the snapshot checked; it does not assert that the
-  package has an advisory. HCB row refs are the declared-compatibility rows; HCB
-  runtime-tested rows (including the 0.3.0-rc.3 run) are not in the public matrix
-  yet and are not referenced.
-- Collector only records npm `gitHead` when a repository URL is present (the
-  schema requires `repo_url` with `commit`). No schema version or existing record
-  field shape changed; records without `refs` remain valid.
-- Feed rebuilt with 163 records; tests expanded with refs coverage and legacy
-  no-refs validation. No external adoption or external consumer is claimed.
+- **HCB pin moved** from the declared-only snapshot at commit
+  `13615322be4f779406208adf6f6e917a780d6e3d` to HCB 0.16.0 at commit
+  `09c5946440c409b06e809687fa837497fd25d091`, and now references HCB's
+  separate runtime layer as well: `data/runtime/index.json` and the
+  `data/runtime/0.3.0-rc.2|0.3.0-rc.3/matrix.json` files. Hashes are recorded
+  in `sources.json`.
+- **Runtime rows ingested as evidence targets**: 116 runtime `name@version`
+  identities are joined with the 143 declared rows and the 20 pinned PerryLink
+  sample versions (4 samples overlap the runtime set), producing **275 records
+  across 218 packages**. The declared matrix and runtime layer are not merged;
+  runtime rows are additional evidence targets, not compatibility verdicts.
+- **Refs** (all covered by `record_hash`):
+  - 275 records carry the advisory-feed ref (`advisories.json@2026-12-17`)
+    and 143 declared-row targets carry one `hcb-row` ref;
+  - 116 runtime targets carry one `hcb-runtime-index` ref plus one or two
+    `hcb-runtime-row` refs (`<host>/<name>@<version>`), 163 host-row refs in
+    total across 0.3.0-rc.2 and 0.3.0-rc.3;
+  - 16 sample-only records carry only the advisory-feed ref.
+- **`sources.json`** records the HCB repository/commit/version, declared and
+  runtime file SHA-256 values, runtime provenance source and platform, and the
+  advisory-feed pin.
+- **Refresh**: the collector reads a local HCB checkout via `PEX_HCB_DIR` and
+  resolves its clean git HEAD when `PEX_HCB_REF` is unset; otherwise it uses the
+  pinned commit. `node scripts/refresh-hcb-refs.mjs` (npm `refresh:hcb`)
+  rewrites HCB refs for existing records without re-fetching npm metadata.
+- **Tests**: 20 pass, including ref coverage (275 advisory; 143 declared; 116
+  runtime-index; 163 runtime-row), legacy no-refs validation and sources.json
+  pins. Feed validates and verifies at 275 records.
+- **Limits unchanged and explicit**: runtime evidence is WSL2/Linux x64,
+  `web` template, install + dump-config + web boot only; Windows/macOS runtime
+  evidence is absent. External live issues (for example upstream discussion
+  [#15866](https://github.com/deepseek-ai/deepseek-harness/discussions/15866))
+  are external facts, not records. This is not a security certification or an
+  official DeepSeek conclusion, and no external consumer/profile adoption
+  (including "10 external profiles") is claimed.
+- Version **0.2.0**. Local only: no push, no tag, no npm publish.
 
 ## 0.1.0 — 2026-12-14
 

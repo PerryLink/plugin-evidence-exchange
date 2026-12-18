@@ -1,0 +1,74 @@
+{
+  "schema_version": "0.1",
+  "kind": "plugin_evidence",
+  "id": "pex:dsh-union-search@0.41.4",
+  "subject": {
+    "name": "dsh-union-search",
+    "version": "0.41.4"
+  },
+  "source": {
+    "registry": "npm",
+    "tarball_url": "https://registry.npmjs.org/dsh-union-search/-/dsh-union-search-0.41.4.tgz",
+    "integrity": "sha512-zHbwwRSbKnpfVofieawMfd9bHHK2fQhfcseHol1roGOC3bfUx30TvNHrBZXBlw3ua4HweBLcspaFoZz4NeXr5Q==",
+    "published_at": "2026-12-12T13:29:49.011Z",
+    "repo_url": "https://github.com/drscrewdriver/dsh-union-search",
+    "commit": "eae6d0c9d6990dee52ad00a04f16c5fe9139352e",
+    "commit_source": "npm_gitHead"
+  },
+  "license": {
+    "spdx": "MIT",
+    "source": "registry"
+  },
+  "maintainers": [
+    {
+      "name": "drscrewdriver",
+      "url": "https://www.npmjs.com/~drscrewdriver"
+    }
+  ],
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.1.0-rc.2 <0.3.0-0"
+  },
+  "links": [
+    {
+      "type": "registry",
+      "url": "https://www.npmjs.com/package/dsh-union-search",
+      "retrieved_at": "2026-12-18T00:00:00Z"
+    }
+  ],
+  "refs": [
+    {
+      "project": "dsh-advisory-feed",
+      "type": "advisory-feed",
+      "id": "advisories.json@2026-12-17",
+      "url": "https://github.com/PerryLink/dsh-advisory-feed/blob/a586914be9837e99b77ddac4ec5c2d9afd07db5b/advisories.json",
+      "sha256": "d8f5f8d1d017589d5b9c1db2f07633264af3dcc5142d31a04b491f0bc82a2f25",
+      "checked_at": "2026-12-18T00:00:00Z"
+    },
+    {
+      "project": "dsh-hcb",
+      "type": "hcb-runtime-index",
+      "id": "runtime-index@0.3.0-rc.3",
+      "url": "https://github.com/PerryLink/dsh-hcb/blob/09c5946440c409b06e809687fa837497fd25d091/data/runtime/index.json",
+      "sha256": "1e6980ce5ebebe2d3d302130672f08da83df070b654afcdd86aa41bdc60267b1",
+      "checked_at": "2026-12-18T00:00:00Z"
+    },
+    {
+      "project": "dsh-hcb",
+      "type": "hcb-runtime-row",
+      "id": "0.3.0-rc.2/dsh-union-search@0.41.4",
+      "url": "https://github.com/PerryLink/dsh-hcb/blob/09c5946440c409b06e809687fa837497fd25d091/data/runtime/0.3.0-rc.2/matrix.json",
+      "sha256": "4d514ba8905c921a8b8426476c7921f039e40457b1de29085bfed9ed71c29711",
+      "checked_at": "2026-12-18T00:00:00Z"
+    }
+  ],
+  "yank": {
+    "status": "active",
+    "source": "npm"
+  },
+  "review": {
+    "status": "unreviewed"
+  },
+  "collected_at": "2026-12-18T00:00:00Z",
+  "record_hash": "sha256:94e48b32973068537bf412d03561cb9f47fcb1540f7dd1f2843cf7e7f958a907"
+}

@@ -31,7 +31,7 @@
     {
       "type": "registry",
       "url": "https://www.npmjs.com/package/dsh-repair-order-qc",
-      "retrieved_at": "2026-12-17T00:00:00Z"
+      "retrieved_at": "2026-12-18T00:00:00Z"
     }
   ],
   "refs": [
@@ -41,15 +41,15 @@
       "id": "advisories.json@2026-12-17",
       "url": "https://github.com/PerryLink/dsh-advisory-feed/blob/a586914be9837e99b77ddac4ec5c2d9afd07db5b/advisories.json",
       "sha256": "d8f5f8d1d017589d5b9c1db2f07633264af3dcc5142d31a04b491f0bc82a2f25",
-      "checked_at": "2026-12-17T00:00:00Z"
+      "checked_at": "2026-12-18T00:00:00Z"
     },
     {
       "project": "dsh-hcb",
       "type": "hcb-row",
       "id": "dsh-repair-order-qc@0.2.12",
-      "url": "https://github.com/PerryLink/dsh-hcb/blob/13615322be4f779406208adf6f6e917a780d6e3d/data/matrix.json",
+      "url": "https://github.com/PerryLink/dsh-hcb/blob/09c5946440c409b06e809687fa837497fd25d091/data/matrix.json",
       "sha256": "75ed12d679f3ff57fb315ffe7cb062935212b1f75f69d6ba4a33f0f1955ac005",
-      "checked_at": "2026-12-17T00:00:00Z"
+      "checked_at": "2026-12-18T00:00:00Z"
     }
   ],
   "yank": {
@@ -59,6 +59,6 @@
   "review": {
     "status": "unreviewed"
   },
-  "collected_at": "2026-12-17T00:00:00Z",
-  "record_hash": "sha256:7b9ef70a2d2ede986e9ec2c81a48074a8defe484de5b673d6b204a16287d6a2b"
+  "collected_at": "2026-12-18T00:00:00Z",
+  "record_hash": "sha256:e792d6187c48474c58c87ef4827ea305d805419fcf3c5589d4b1e781d997d029"
 }

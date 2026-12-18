@@ -33,7 +33,7 @@
     {
       "type": "registry",
       "url": "https://www.npmjs.com/package/dsh-permission-rules",
-      "retrieved_at": "2026-12-17T00:00:00Z"
+      "retrieved_at": "2026-12-18T00:00:00Z"
     }
   ],
   "refs": [
@@ -43,7 +43,7 @@
       "id": "advisories.json@2026-12-17",
       "url": "https://github.com/PerryLink/dsh-advisory-feed/blob/a586914be9837e99b77ddac4ec5c2d9afd07db5b/advisories.json",
       "sha256": "d8f5f8d1d017589d5b9c1db2f07633264af3dcc5142d31a04b491f0bc82a2f25",
-      "checked_at": "2026-12-17T00:00:00Z"
+      "checked_at": "2026-12-18T00:00:00Z"
     }
   ],
   "yank": {
@@ -53,6 +53,6 @@
   "review": {
     "status": "unreviewed"
   },
-  "collected_at": "2026-12-17T00:00:00Z",
-  "record_hash": "sha256:fea28e6838487010650b1b985500f21096499ba60159031e00a4bac69ac96518"
+  "collected_at": "2026-12-18T00:00:00Z",
+  "record_hash": "sha256:53732c9c823c6879a6c64ef19296c9a2aa04194c18bedb44dbdf5db88a70086c"
 }

@@ -1,0 +1,101 @@
+{
+  "schema_version": "0.1",
+  "kind": "plugin_evidence",
+  "id": "pex:@tencent-connect/dsh-qqbot@0.5.6",
+  "subject": {
+    "name": "@tencent-connect/dsh-qqbot",
+    "version": "0.5.6"
+  },
+  "source": {
+    "registry": "npm",
+    "tarball_url": "https://registry.npmjs.org/@tencent-connect/dsh-qqbot/-/dsh-qqbot-0.5.6.tgz",
+    "integrity": "sha512-fIPFKr79rZTAa0jum2uGAHZxP/k7FFLrWMYXmHwd8lB0I7tPa5f8DNuO5BZsTyz6/JMJ/JGL6AGkAcynvX78Fw==",
+    "published_at": "2026-12-07T10:59:36.607Z",
+    "repo_url": "https://github.com/tencent-connect/dsh-qqbot",
+    "commit": "2ff091ccda0fef6467b184ccc0998768d461182b",
+    "commit_source": "npm_gitHead"
+  },
+  "license": {
+    "spdx": "MIT",
+    "source": "registry"
+  },
+  "maintainers": [
+    {
+      "name": "joyqwang",
+      "url": "https://www.npmjs.com/~joyqwang"
+    },
+    {
+      "name": "ryanlee-gemini",
+      "url": "https://www.npmjs.com/~ryanlee-gemini"
+    },
+    {
+      "name": "tencentconnectqqbot",
+      "url": "https://www.npmjs.com/~tencentconnectqqbot"
+    },
+    {
+      "name": "uv-w",
+      "url": "https://www.npmjs.com/~uv-w"
+    },
+    {
+      "name": "vnues",
+      "url": "https://www.npmjs.com/~vnues"
+    },
+    {
+      "name": "zuosh",
+      "url": "https://www.npmjs.com/~zuosh"
+    }
+  ],
+  "engines": {
+    "node": ">=20.3.0"
+  },
+  "links": [
+    {
+      "type": "registry",
+      "url": "https://www.npmjs.com/package/@tencent-connect/dsh-qqbot",
+      "retrieved_at": "2026-12-18T00:00:00Z"
+    }
+  ],
+  "refs": [
+    {
+      "project": "dsh-advisory-feed",
+      "type": "advisory-feed",
+      "id": "advisories.json@2026-12-17",
+      "url": "https://github.com/PerryLink/dsh-advisory-feed/blob/a586914be9837e99b77ddac4ec5c2d9afd07db5b/advisories.json",
+      "sha256": "d8f5f8d1d017589d5b9c1db2f07633264af3dcc5142d31a04b491f0bc82a2f25",
+      "checked_at": "2026-12-18T00:00:00Z"
+    },
+    {
+      "project": "dsh-hcb",
+      "type": "hcb-runtime-index",
+      "id": "runtime-index@0.3.0-rc.3",
+      "url": "https://github.com/PerryLink/dsh-hcb/blob/09c5946440c409b06e809687fa837497fd25d091/data/runtime/index.json",
+      "sha256": "1e6980ce5ebebe2d3d302130672f08da83df070b654afcdd86aa41bdc60267b1",
+      "checked_at": "2026-12-18T00:00:00Z"
+    },
+    {
+      "project": "dsh-hcb",
+      "type": "hcb-runtime-row",
+      "id": "0.3.0-rc.2/@tencent-connect/dsh-qqbot@0.5.6",
+      "url": "https://github.com/PerryLink/dsh-hcb/blob/09c5946440c409b06e809687fa837497fd25d091/data/runtime/0.3.0-rc.2/matrix.json",
+      "sha256": "4d514ba8905c921a8b8426476c7921f039e40457b1de29085bfed9ed71c29711",
+      "checked_at": "2026-12-18T00:00:00Z"
+    },
+    {
+      "project": "dsh-hcb",
+      "type": "hcb-runtime-row",
+      "id": "0.3.0-rc.3/@tencent-connect/dsh-qqbot@0.5.6",
+      "url": "https://github.com/PerryLink/dsh-hcb/blob/09c5946440c409b06e809687fa837497fd25d091/data/runtime/0.3.0-rc.3/matrix.json",
+      "sha256": "8dd7a0ea9c3158fe1186f2085c6a52f71d09e43127a34d858b6757679952f8d9",
+      "checked_at": "2026-12-18T00:00:00Z"
+    }
+  ],
+  "yank": {
+    "status": "active",
+    "source": "npm"
+  },
+  "review": {
+    "status": "unreviewed"
+  },
+  "collected_at": "2026-12-18T00:00:00Z",
+  "record_hash": "sha256:88c376b8b6928de9c9c72cb0a993f06111fae603286e95ed8e54401903d8f36f"
+}

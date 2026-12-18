@@ -32,7 +32,7 @@
     {
       "type": "registry",
       "url": "https://www.npmjs.com/package/dsh-standards",
-      "retrieved_at": "2026-12-17T00:00:00Z"
+      "retrieved_at": "2026-12-18T00:00:00Z"
     }
   ],
   "refs": [
@@ -42,7 +42,7 @@
       "id": "advisories.json@2026-12-17",
       "url": "https://github.com/PerryLink/dsh-advisory-feed/blob/a586914be9837e99b77ddac4ec5c2d9afd07db5b/advisories.json",
       "sha256": "d8f5f8d1d017589d5b9c1db2f07633264af3dcc5142d31a04b491f0bc82a2f25",
-      "checked_at": "2026-12-17T00:00:00Z"
+      "checked_at": "2026-12-18T00:00:00Z"
     }
   ],
   "yank": {
@@ -52,6 +52,6 @@
   "review": {
     "status": "unreviewed"
   },
-  "collected_at": "2026-12-17T00:00:00Z",
-  "record_hash": "sha256:74f31424d439bb8686e9a7562382cf21f9562a48c6f78ac6067c75058b7d2797"
+  "collected_at": "2026-12-18T00:00:00Z",
+  "record_hash": "sha256:19ebb644925a738186da5d8bd814983d82b1d94b424cb7262455568504cf779e"
 }

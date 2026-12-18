@@ -1,0 +1,78 @@
+{
+  "schema_version": "0.1",
+  "generated_at": "2026-12-18T00:00:00Z",
+  "hcb": {
+    "repository": "https://github.com/PerryLink/dsh-hcb",
+    "commit": "09c5946440c409b06e809687fa837497fd25d091",
+    "version": "0.16.0",
+    "collected_at": "2026-12-18T00:00:00Z",
+    "declared": {
+      "path": "data/matrix.json",
+      "sha256": "75ed12d679f3ff57fb315ffe7cb062935212b1f75f69d6ba4a33f0f1955ac005",
+      "rows": 143,
+      "latestHost": "0.2.2-rc.3",
+      "generatedAt": "2026-11-14T13:55:12.338Z",
+      "evidenceUpdatedAt": "2026-11-15T13:36:59.232Z"
+    },
+    "runtime": {
+      "index": {
+        "path": "data/runtime/index.json",
+        "sha256": "1e6980ce5ebebe2d3d302130672f08da83df070b654afcdd86aa41bdc60267b1",
+        "latestHost": "0.3.0-rc.3"
+      },
+      "hosts": {
+        "0.3.0-rc.2": {
+          "path": "data/runtime/0.3.0-rc.2/matrix.json",
+          "sha256": "4d514ba8905c921a8b8426476c7921f039e40457b1de29085bfed9ed71c29711",
+          "rows": 83,
+          "generatedAt": "2026-12-15T10:26:18.209Z",
+          "source": {
+            "repository": "https://github.com/PerryLink/dsh-hcb-runtime-matrix.git",
+            "commit": "54e5c538cce1afd7dfaced538c13e317edd3e2d9",
+            "path": ".",
+            "command": "node run.mjs --bootstrap-runtime --checkpoint --install-timeout-ms 120000 --out .",
+            "host": "0.3.0-rc.2"
+          },
+          "environment": {
+            "platform": "linux",
+            "os": "linux 6.6.114.1-microsoft-standard-WSL2 x64",
+            "arch": "x64",
+            "template": "web",
+            "dshVersion": "0.3.0-rc.2",
+            "node": "v24.22.3"
+          }
+        },
+        "0.3.0-rc.3": {
+          "path": "data/runtime/0.3.0-rc.3/matrix.json",
+          "sha256": "8dd7a0ea9c3158fe1186f2085c6a52f71d09e43127a34d858b6757679952f8d9",
+          "rows": 83,
+          "generatedAt": "2026-12-17T04:48:46.113Z",
+          "source": {
+            "repository": "https://github.com/PerryLink/dsh-hcb-runtime-matrix.git",
+            "commit": "8ad84206a3c3858fdffc5eee26442e5013119f62",
+            "path": "runs/0.3.0-rc.3",
+            "command": "node run.mjs --bootstrap-runtime --dsh-version 0.3.0-rc.3 --plugins runs/0.3.0-rc.3/plugins.json --out runs/0.3.0-rc.3 --checkpoint --install-timeout-ms 120000",
+            "host": "0.3.0-rc.3"
+          },
+          "environment": {
+            "platform": "linux",
+            "os": "linux 6.6.114.1-microsoft-standard-WSL2 x64",
+            "arch": "x64",
+            "template": "web",
+            "dshVersion": "0.3.0-rc.3",
+            "node": "v24.22.3"
+          }
+        }
+      }
+    }
+  },
+  "advisory_feed": {
+    "repository": "https://github.com/PerryLink/dsh-advisory-feed",
+    "commit": "a586914be9837e99b77ddac4ec5c2d9afd07db5b",
+    "path": "advisories.json",
+    "sha256": "d8f5f8d1d017589d5b9c1db2f07633264af3dcc5142d31a04b491f0bc82a2f25",
+    "snapshot_date": "2026-12-17",
+    "generated_at": "2026-12-17T04:46:16.288Z",
+    "advisories": 36
+  }
+}

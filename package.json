@@ -1,6 +1,6 @@
 {
   "name": "plugin-evidence-exchange",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Independent verifiable evidence for DeepSeek Harness plugins, one record per name@version.",
   "type": "module",
   "license": "Apache-2.0",
@@ -34,7 +34,9 @@
     "SECURITY.md",
     "CONTRIBUTING.md",
     "CHANGELOG.md",
-    "CITATION.cff"
+    "CITATION.cff",
+    "sources.json",
+    "scripts"
   ],
   "engines": {
     "node": ">=22"
@@ -42,7 +44,8 @@
   "scripts": {
     "test": "node --test test/*.test.mjs",
     "build": "node bin/cli.mjs build",
-    "check": "node --check src/*.mjs && node --check bin/*.mjs"
+    "check": "node --check src/*.mjs && node --check bin/*.mjs",
+    "refresh:hcb": "node scripts/refresh-hcb-refs.mjs"
   },
   "keywords": [
     "deepseek-harness",

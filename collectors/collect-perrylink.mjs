@@ -5,6 +5,14 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { recordHash } from '../src/canonical.mjs'
 import { buildFeed } from '../src/feed.mjs'
+import {
+  buildHcbRefs,
+  hcbRawUrl,
+  hcbSourceDocument,
+  hcbTargets,
+  loadHcbSnapshot,
+  resolveHcbRef
+} from '../src/hcb.mjs'
 
 // The original 20 PerryLink sample records are pinned to their v0.1.0
 // versions so the snapshot is reproducible; a later collection can bump them.
@@ -35,13 +43,12 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const COLLECTED_AT = process.env.COLLECTED_AT || '2026-12-17T00:00:00Z'
 const REGISTRY = 'https://registry.npmjs.org'
 
-// Pinned source revisions. Refs record these commit-pinned URLs and the
-// SHA-256 of the fetched file bytes, so consumers can re-fetch and verify the
-// evidence behind each record.
-const HCB_REF = process.env.PEX_HCB_REF || '13615322be4f779406208adf6f6e917a780d6e3d'
-const HCB_MATRIX_PATH = 'data/matrix.json'
-const HCB_MATRIX_PAGE = `https://github.com/PerryLink/dsh-hcb/blob/${HCB_REF}/${HCB_MATRIX_PATH}`
-const HCB_MATRIX_RAW = `https://raw.githubusercontent.com/PerryLink/dsh-hcb/${HCB_REF}/${HCB_MATRIX_PATH}`
+// Pinned source revision for HCB. Refs point at commit-pinned files and record
+// their SHA-256, so consumers can re-fetch and verify the evidence. A local HCB
+// checkout (PEX_HCB_DIR or ../dsh-hcb) supplies the files and can resolve HEAD;
+// otherwise the files are fetched at the pinned commit.
+const HCB_DIR = process.env.PEX_HCB_DIR || (existsSync(join(ROOT, '..', 'dsh-hcb')) ? join(ROOT, '..', 'dsh-hcb') : null)
+const HCB_REF = resolveHcbRef({ hcbDir: HCB_DIR })
 
 const ADVISORY_FEED_REF = process.env.PEX_ADVISORY_FEED_REF || 'a586914be9837e99b77ddac4ec5c2d9afd07db5b'
 const ADVISORY_FEED_PATH = 'advisories.json'
@@ -77,22 +84,18 @@ async function loadSource({ label, envVar, localCandidates, rawUrl }) {
   return fetchText(rawUrl, label)
 }
 
-const hcbText = await loadSource({
-  label: 'dsh-hcb matrix',
-  envVar: 'PEX_HCB_MATRIX',
-  localCandidates: [join(ROOT, '..', 'dsh-hcb', HCB_MATRIX_PATH)],
-  rawUrl: HCB_MATRIX_RAW
-})
-const hcbSha = sha256Hex(hcbText)
-const hcbMatrix = JSON.parse(hcbText)
-const hcbRows = (Array.isArray(hcbMatrix) ? hcbMatrix : hcbMatrix.rows || [])
-  .map((row) => {
-    const name = row?.name || row?.resolved?.name || row?.subject?.name
-    const version =
-      row?.version || row?.resolved?.version || row?.requestedVersion || row?.subject?.version
-    return typeof name === 'string' && typeof version === 'string' ? { name, version } : null
-  })
-  .filter(Boolean)
+async function loadHcbFile(relativePath) {
+  if (relativePath === 'data/matrix.json' && process.env.PEX_HCB_MATRIX) {
+    const override = process.env.PEX_HCB_MATRIX
+    if (/^https?:\/\//.test(override)) return fetchText(override, 'dsh-hcb matrix')
+    return readFileSync(override, 'utf8')
+  }
+  if (HCB_DIR) return readFileSync(join(HCB_DIR, relativePath), 'utf8')
+  return fetchText(hcbRawUrl(HCB_REF, relativePath), `dsh-hcb ${relativePath}`)
+}
+
+const hcb = await loadHcbSnapshot({ ref: HCB_REF, readFile: loadHcbFile })
+const hcbRows = hcb.declaredRows
 
 const advisoriesText = await loadSource({
   label: 'dsh-advisory-feed',
@@ -114,25 +117,18 @@ const advisoryFeedRef = {
   checked_at: COLLECTED_AT
 }
 
-const hcbBySpec = new Map(hcbRows.map((row) => [`${row.name}@${row.version}`, row]))
-const hcbRef = (spec) => ({
-  project: 'dsh-hcb',
-  type: 'hcb-row',
-  id: `${spec.name}@${spec.version}`,
-  url: HCB_MATRIX_PAGE,
-  sha256: hcbSha,
-  checked_at: COLLECTED_AT
-})
 const sortRefs = (refs) =>
   refs.sort((a, b) =>
     `${a.project}:${a.type}:${a.id}`.localeCompare(`${b.project}:${b.type}:${b.id}`)
   )
 
-// Targets: HCB's 143 declared-compatibility rows plus the 20 pinned PerryLink
-// sample versions. HCB row targets are exact name@version pins from the
-// matrix; the PerryLink samples are the versions already published in v0.1.0.
+// Targets: the 20 pinned PerryLink sample versions plus every exact
+// name@version referenced by HCB — the 143 declared-compatibility rows and the
+// union of runtime rows across the runtime hosts. HCB runtime rows are a
+// separate dataset; they are used as additional targets, never merged into a
+// declared row or treated as a compatibility verdict.
 const targets = new Map()
-for (const spec of [...PACKAGES, ...hcbRows]) {
+for (const spec of [...PACKAGES, ...hcbTargets(hcb)]) {
   targets.set(`${spec.name}@${spec.version}`, spec)
 }
 
@@ -188,8 +184,10 @@ async function collect(name, version) {
     ...(manifest.gitHead && repoUrl ? { commit: manifest.gitHead, commit_source: 'npm_gitHead' } : {})
   }
 
-  const refs = [advisoryFeedRef]
-  if (hcbBySpec.has(`${name}@${version}`)) refs.push(hcbRef({ name, version }))
+  const refs = [
+    advisoryFeedRef,
+    ...buildHcbRefs({ name, version, snapshot: hcb, checkedAt: COLLECTED_AT })
+  ]
 
   const record = {
     schema_version: '0.1',
@@ -232,6 +230,22 @@ for (const record of records) {
   writeFileSync(join(dir, `${record.subject.version}.json`), JSON.stringify(record, null, 2) + '\n')
 }
 
+const sources = {
+  schema_version: '0.1',
+  generated_at: COLLECTED_AT,
+  hcb: hcbSourceDocument(hcb, COLLECTED_AT),
+  advisory_feed: {
+    repository: 'https://github.com/PerryLink/dsh-advisory-feed',
+    commit: ADVISORY_FEED_REF,
+    path: ADVISORY_FEED_PATH,
+    sha256: advisoriesSha,
+    snapshot_date: advisoryFeed.snapshot_date,
+    generated_at: advisoryFeed.generated_at ?? null,
+    advisories: Array.isArray(advisoryFeed.advisories) ? advisoryFeed.advisories.length : null
+  }
+}
+writeFileSync(join(ROOT, 'sources.json'), JSON.stringify(sources, null, 2) + '\n')
+
 const feedDir = join(ROOT, 'feeds', 'v0.1')
 const result = buildFeed(records, feedDir, `${COLLECTED_AT}`)
 if (!result.ok) {
@@ -239,6 +253,6 @@ if (!result.ok) {
   process.exit(1)
 }
 console.log(
-  `Collected ${records.length} package records (${hcbRows.length} HCB rows, ${PACKAGES.length} PerryLink sample pins); wrote ${feedDir}`
+  `Collected ${records.length} package records (${hcbRows.length} HCB declared rows, ${hcb.runtimeBySpec.size} runtime name@version identities, ${PACKAGES.length} PerryLink sample pins); wrote ${feedDir} and sources.json`
 )
 console.log(JSON.stringify(result, null, 2))

@@ -1,0 +1,72 @@
+{
+  "schema_version": "0.1",
+  "kind": "plugin_evidence",
+  "id": "pex:@deepseek-ai/dsh-subagent-claude-code@0.3.0-rc.3",
+  "subject": {
+    "name": "@deepseek-ai/dsh-subagent-claude-code",
+    "version": "0.3.0-rc.3"
+  },
+  "source": {
+    "registry": "npm",
+    "tarball_url": "https://registry.npmjs.org/@deepseek-ai/dsh-subagent-claude-code/-/dsh-subagent-claude-code-0.3.0-rc.3.tgz",
+    "integrity": "sha512-iqfjGStLaYNBbwFdpofXHqT34p2LiPmthVOU2AzQZbT5q5/sLYhEOOwlgGccKeCIzNu6/OtdE545aNVf+01zrw==",
+    "published_at": "2026-12-16T08:42:34.239Z",
+    "repo_url": "https://github.com/deepseek-ai/deepseek-harness"
+  },
+  "license": {
+    "spdx": "MIT",
+    "source": "registry"
+  },
+  "maintainers": [
+    {
+      "name": "imccyu",
+      "url": "https://www.npmjs.com/~imccyu"
+    },
+    {
+      "name": "tianyicui-deepseek",
+      "url": "https://www.npmjs.com/~tianyicui-deepseek"
+    }
+  ],
+  "links": [
+    {
+      "type": "registry",
+      "url": "https://www.npmjs.com/package/@deepseek-ai/dsh-subagent-claude-code",
+      "retrieved_at": "2026-12-18T00:00:00Z"
+    }
+  ],
+  "refs": [
+    {
+      "project": "dsh-advisory-feed",
+      "type": "advisory-feed",
+      "id": "advisories.json@2026-12-17",
+      "url": "https://github.com/PerryLink/dsh-advisory-feed/blob/a586914be9837e99b77ddac4ec5c2d9afd07db5b/advisories.json",
+      "sha256": "d8f5f8d1d017589d5b9c1db2f07633264af3dcc5142d31a04b491f0bc82a2f25",
+      "checked_at": "2026-12-18T00:00:00Z"
+    },
+    {
+      "project": "dsh-hcb",
+      "type": "hcb-runtime-index",
+      "id": "runtime-index@0.3.0-rc.3",
+      "url": "https://github.com/PerryLink/dsh-hcb/blob/09c5946440c409b06e809687fa837497fd25d091/data/runtime/index.json",
+      "sha256": "1e6980ce5ebebe2d3d302130672f08da83df070b654afcdd86aa41bdc60267b1",
+      "checked_at": "2026-12-18T00:00:00Z"
+    },
+    {
+      "project": "dsh-hcb",
+      "type": "hcb-runtime-row",
+      "id": "0.3.0-rc.3/@deepseek-ai/dsh-subagent-claude-code@0.3.0-rc.3",
+      "url": "https://github.com/PerryLink/dsh-hcb/blob/09c5946440c409b06e809687fa837497fd25d091/data/runtime/0.3.0-rc.3/matrix.json",
+      "sha256": "8dd7a0ea9c3158fe1186f2085c6a52f71d09e43127a34d858b6757679952f8d9",
+      "checked_at": "2026-12-18T00:00:00Z"
+    }
+  ],
+  "yank": {
+    "status": "active",
+    "source": "npm"
+  },
+  "review": {
+    "status": "unreviewed"
+  },
+  "collected_at": "2026-12-18T00:00:00Z",
+  "record_hash": "sha256:f8a40ace64149e57409a58e777f9970f5ff6353319a0fed3c157bac3044f5469"
+}
